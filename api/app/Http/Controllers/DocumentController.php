@@ -303,7 +303,7 @@ class DocumentController extends Controller
                 'name' => $document->name,
                 'issueDate' => $document->issue_date ? date('d-m-Y', strtotime($document->issue_date)) : '',
                 'number' => $document->number,
-                'updated_at' => date('d-m-Y H:m:s', strtotime($document->updated_at)),
+                'updated_at' => date('d-m-Y H:i:s', strtotime($document->updated_at)),
             ];
             if ($request->boolean('shared', false)) {
                 $documentSharedAccesses = $document->documentSharedAccesses;
