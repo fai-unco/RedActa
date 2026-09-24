@@ -343,10 +343,7 @@ export class DocumentContentComponent implements OnInit {
       }
     );
     this.anexosData = [];
-    this.actionResult = 'Copiado!';
-    setTimeout(() => {
-      this.actionResult = '';
-    }, 6000);
+    this.showActionResult('Copiado!');
   }
 
   submit() {
@@ -379,10 +376,7 @@ export class DocumentContentComponent implements OnInit {
         if(this.anexosData.length > 0 || this.anexosToBeRemoved.length > 0){
           this.saveAnexos();
         } else {
-          this.actionResult = 'Guardado!';
-          setTimeout(() => {
-            this.actionResult = '';
-          }, 6000);
+          this.showActionResult('Guardado!');
         }
       },
       error: e => {
@@ -394,28 +388,36 @@ export class DocumentContentComponent implements OnInit {
   private saveAnexos(){
     let requests = [];
     for (let id of this.anexosToBeRemoved){
-      requests.push(this.connectionService.delete('anexos', id));
+      requests.push(this.connectionService.delete('anexos', id).pipe(
+        map(response => ({type: 'delete', response}))
+      ));
     }
     for (let item of this.anexosData) {
       item.form.get('documentId')?.setValue(this.documentId);
       if (item.form.get('id')?.value == '') {
-        requests.push(this.connectionService.post('anexos', item.form.value));
+        requests.push(this.connectionService.post('anexos', item.form.value).pipe(
+          map(response => ({type: 'create', response, item}))
+        ));
       } else if (item.form.dirty) {
-        requests.push(this.connectionService.patch('anexos', item.form.get('id')?.value, item.form.value));
+        requests.push(this.connectionService.patch('anexos', item.form.get('id')?.value, item.form.value).pipe(
+          map(response => ({type: 'update', response}))
+        ));
       }
+    }
+    if (requests.length === 0) {
+      this.anexosToBeRemoved = [];
+      this.showActionResult('Guardado!');
+      return;
     }
     forkJoin(requests).subscribe({
       next: (responses: any) => {
-        for (const [index, item] of this.anexosData.entries()) {
-          if(responses[index].status == '201'){
-            item.form.get('id')?.setValue(responses[index].data.id);
+        for (const response of responses) {
+          if(response.type == 'create' && response.response.status == '201'){
+            response.item.form.get('id')?.setValue(response.response.data.id);
           }
-        }; 
+        }
         this.anexosToBeRemoved = [];
-        this.actionResult = 'Guardado!';
-          setTimeout(() => {
-            this.actionResult = '';
-          }, 6000);
+        this.showActionResult('Guardado!');
       },
       error: e => {
         this.errorHandler.handle(e);
@@ -459,14 +461,18 @@ export class DocumentContentComponent implements OnInit {
           }
           link!.download = filename;
           link.click();
-          this.actionResult = 'PDF generado!';
-          setTimeout(() => {
-            this.actionResult = '';
-          }, 6000);
+          this.showActionResult('PDF generado!');
         },
         error: _ => {
           this.errorHandler.handle();
         }
       })
+  }
+
+  private showActionResult(result: string) {
+    this.actionResult = result;
+    setTimeout(() => {
+      this.actionResult = '';
+    }, 6000);
   }
 }
