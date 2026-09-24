@@ -181,7 +181,7 @@
                                         </nb-card-header>
                                         <nb-card-body>
                                             <div class="form-group">
-                                                <nb-checkbox (change)="hasAnexoUnicoOnChange()" [checked]="hasAnexoUnico">Tiene anexo único?</nb-checkbox>
+                                                <nb-checkbox [checked]="hasAnexoUnico" (checkedChange)="hasAnexoUnicoOnChange($event)">Tiene anexo único?</nb-checkbox>
                                             </div>
                                             <app-anexo *ngFor="let item of anexosData; let i=index" [index]="i" [form]="item.form" [file]="item.fileData" [isAnexoUnico]="hasAnexoUnico" (onDelete)="removeAnexo(removeItemDialog, i, 'anexo')" (onInsert)="addAnexo('', $event)"></app-anexo>
                                             <div class="d-flex justify-content-end" #anexosBottom>

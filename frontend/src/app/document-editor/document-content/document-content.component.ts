@@ -265,8 +265,8 @@ export class DocumentContentComponent implements OnInit {
     }
   }
 
-  hasAnexoUnicoOnChange(){
-    this.form.get('hasAnexoUnico')?.setValue(!this.hasAnexoUnico);
+  hasAnexoUnicoOnChange(checked: boolean){
+    this.form.get('hasAnexoUnico')?.setValue(checked);
   }
 
   getBodyFormArray(formControlName: string) {
@@ -400,7 +400,7 @@ export class DocumentContentComponent implements OnInit {
       item.form.get('documentId')?.setValue(this.documentId);
       if (item.form.get('id')?.value == '') {
         requests.push(this.connectionService.post('anexos', item.form.value));
-      } else {
+      } else if (item.form.dirty) {
         requests.push(this.connectionService.patch('anexos', item.form.get('id')?.value, item.form.value));
       }
     }

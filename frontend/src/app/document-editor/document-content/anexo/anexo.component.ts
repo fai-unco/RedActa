@@ -19,14 +19,17 @@ export class AnexoComponent implements OnInit, OnDestroy {
   @Output('onInsert') insert = new EventEmitter();
   menuSubscription!: Subscription;
   listItemActions: any;
-  @Input() 
+  private isAnexoUnicoValue = false;
+
+  @Input()
   set isAnexoUnico(value: boolean) {
-    if (value) {
-      this.setListItemActions(false);
-    } else {
-      this.setListItemActions();
-    }
+    this.isAnexoUnicoValue = value;
+    this.setListItemActions(!value);
   };
+
+  get isAnexoUnico(): boolean {
+    return this.isAnexoUnicoValue;
+  }
 
   constructor(private apiConnectionService: ApiConnectionService, 
               private errorHandler: ErrorHandlerService,
@@ -100,24 +103,7 @@ export class AnexoComponent implements OnInit, OnDestroy {
       });
     }
   }
-
-  deleteFile(){
-    this.uploading = true;
-    this.apiConnectionService.delete('files', this.form.get('fileId').value)
-    .pipe(
-      finalize(() => this.uploading = false)
-    )
-    .subscribe({
-      next: (res: any) => {
-        this.file = null;
-        this.form.get('fileId')!.reset();
-      },
-      error: e => {
-        this.errorHandler.handle(e)
-      }
-    })
-  }
-
+  
   deleteAnexo(){
     this.delete.emit('');
   }
