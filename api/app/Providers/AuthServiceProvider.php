@@ -28,16 +28,4 @@ class AuthServiceProvider extends ServiceProvider
         'App\Models\Stamp' => 'App\Policies\StampPolicy',
         'App\Models\SignupInvitation' => 'App\Policies\SignupInvitationPolicy',
     ];
-
-    /**
-     * Register any authentication / authorization services.
-     *
-     * @return void
-     */
-    public function boot()
-    {
-        $this->registerPolicies();
-
-        //
-    }
 }
