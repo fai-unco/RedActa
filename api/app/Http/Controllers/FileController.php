@@ -43,7 +43,7 @@ class FileController extends Controller
     {
         $file = $request->file('file');
         $name = $file->getClientOriginalName();
-        $uploadsDirPath = env('STATIC_FILES_DIRECTORY').'/uploads';
+        $uploadsDirPath = config('filesystems.static_files_directory').'/uploads';
         $file->move($uploadsDirPath, $name);
         $file = new File();
         $file->filename = $name;

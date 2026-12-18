@@ -46,7 +46,7 @@ class SignupInvitation extends Mailable
             view: 'emails.signup-invitation',
             with: [
                 'invitation' => $this->invitation,
-                'url' => env('APP_URL').'/signup?token='.$this->invitation->token
+                'url' => config('app.url').'/signup?token='.$this->invitation->token
             ]
         );
     }

@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Static Files Directory
+    |--------------------------------------------------------------------------
+    |
+    | Base directory where uploaded static files (documents, images) are
+    | stored on disk. Used by the file upload endpoints.
+    |
+    */
+
+    'static_files_directory' => env('STATIC_FILES_DIRECTORY'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
