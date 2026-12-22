@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NbDialogRef } from '@nebular/theme';
 import { finalize } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
@@ -13,12 +13,12 @@ import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.
 export class AddSignupInvitationComponent implements OnInit {
 
   loading: boolean = false;
-  signupInvitationForm!: FormGroup;
+  signupInvitationForm!: UntypedFormGroup;
   success = false;
 
   constructor(protected dialogRef: NbDialogRef<AddSignupInvitationComponent>,
               protected api: ApiConnectionService,
-              protected fb: FormBuilder,
+              protected fb: UntypedFormBuilder,
               protected errorHandler: ErrorHandlerService) { }
 
   ngOnInit(): void {

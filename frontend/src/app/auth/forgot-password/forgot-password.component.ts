@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth-core/auth.service';
 import { finalize } from 'rxjs/operators';
 
@@ -8,12 +8,12 @@ import { finalize } from 'rxjs/operators';
   templateUrl: './forgot-password.component.html',
 })
 export class ForgotPasswordComponent {
-  form: FormGroup;
+  form: UntypedFormGroup;
   loading = false;
   success = false;
   error = '';
 
-  constructor(private fb: FormBuilder, private auth: AuthService) {
+  constructor(private fb: UntypedFormBuilder, private auth: AuthService) {
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]]
     });

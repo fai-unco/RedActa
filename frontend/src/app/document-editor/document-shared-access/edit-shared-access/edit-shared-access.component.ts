@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NbDialogRef } from '@nebular/theme';
 import { Observable, finalize, of } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
@@ -15,7 +15,7 @@ export class EditSharedAccessComponent implements OnInit {
   @Input() users: any;
   @Input() groups: any;
   @Input()documentId: any;
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   loading = false;
   filteredItems!: Observable<any[]>;
   accessType: string = 'user';
@@ -25,7 +25,7 @@ export class EditSharedAccessComponent implements OnInit {
   
   constructor(private connectionService: ApiConnectionService,
     protected dialogRef: NbDialogRef<EditSharedAccessComponent>,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private errorHandler: ErrorHandlerService) { }
  
   ngOnInit(): void {

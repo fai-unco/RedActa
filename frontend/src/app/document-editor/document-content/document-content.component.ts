@@ -1,5 +1,5 @@
 import { Component, ElementRef, OnInit, TemplateRef, ViewChild} from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NbDialogService, NbMenuService} from '@nebular/theme';
 import { DatePipe } from '@angular/common';
@@ -17,7 +17,7 @@ import { ItemSelectorComponent } from 'src/app/shared/item-selector/item-selecto
 
 export class DocumentContentComponent implements OnInit {
   documentType: any;
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   operativeSectionBeginnings: any = [];
   headings: any = [];
   nameOnFocus: boolean = false;
@@ -50,7 +50,7 @@ export class DocumentContentComponent implements OnInit {
     Visto: 'No incluir "Visto" al inicio, se añade en forma automática al exportar el documento'
   }
 
-  constructor(private fb: FormBuilder, 
+  constructor(private fb: UntypedFormBuilder, 
               private dialogService: NbDialogService, 
               private route: ActivatedRoute,
               private router: Router,
@@ -162,7 +162,7 @@ export class DocumentContentComponent implements OnInit {
                   if (key == 'articulos') {
                     value?.forEach((elem: any) => (this.addArticulo(elem)));
                   } else {
-                    value?.forEach((elem: any) => (this.body.get(key) as FormArray).push(this.fb.control(elem)));
+                    value?.forEach((elem: any) => (this.body.get(key) as UntypedFormArray).push(this.fb.control(elem)));
                   }  
                 } else {
                   this.body.get(key)?.setValue(value);
@@ -196,7 +196,7 @@ export class DocumentContentComponent implements OnInit {
   }
   
   get body(){
-    return this.form.get('body') as FormGroup;
+    return this.form.get('body') as UntypedFormGroup;
   }
 
   get hasAnexoUnico(){
@@ -204,11 +204,11 @@ export class DocumentContentComponent implements OnInit {
   }
 
   get operativeSectionBeginningIdFc(){
-    return this.form.get('operativeSectionBeginningId') as FormControl;
+    return this.form.get('operativeSectionBeginningId') as UntypedFormControl;
   }
 
   get headingIdFc(){
-    return this.form.get('headingId') as FormControl;
+    return this.form.get('headingId') as UntypedFormControl;
   }
 
   changeIssuer() {
@@ -270,11 +270,11 @@ export class DocumentContentComponent implements OnInit {
   }
 
   getBodyFormArray(formControlName: string) {
-    return this.body.controls[formControlName] as FormArray;
+    return this.body.controls[formControlName] as UntypedFormArray;
   }
 
   addArticulo(item: any,  position?: number) {
-    let articles = this.body.get('articulos') as FormArray;
+    let articles = this.body.get('articulos') as UntypedFormArray;
     let articlesLength = articles.length
     if (position == null) {
       position = articlesLength;
@@ -323,7 +323,7 @@ export class DocumentContentComponent implements OnInit {
     this.dialogService.open(this.removeItemDialog, {context: {index: index, item: 'articulo'}})
       .onClose.subscribe(remove => {
         if(remove){
-          (this.body.get('articulos') as FormArray).removeAt(index);
+          (this.body.get('articulos') as UntypedFormArray).removeAt(index);
           this.articleMenuSubscriptions.pop()?.unsubscribe();
         }
       });

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Form, FormBuilder, FormGroup } from '@angular/forms';
+import { Form, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { NbDialogRef } from '@nebular/theme';
 import { finalize, forkJoin } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
@@ -13,7 +13,7 @@ import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.
 export class IssuerSettingsDialogComponent implements OnInit {
   @Input() issuer: any;
   loading: boolean = true;
-  settingsForm!: FormGroup;
+  settingsForm!: UntypedFormGroup;
   operativeSectionBeginnings: any[] = [];
   stamps: any[] = [];
   headings: any[] = [];
@@ -23,7 +23,7 @@ export class IssuerSettingsDialogComponent implements OnInit {
 
   constructor(protected dialogRef: NbDialogRef<IssuerSettingsDialogComponent>,
               protected api: ApiConnectionService,
-              protected fb: FormBuilder,
+              protected fb: UntypedFormBuilder,
               protected errorHandler: ErrorHandlerService) {}
 
   ngOnInit(): void {

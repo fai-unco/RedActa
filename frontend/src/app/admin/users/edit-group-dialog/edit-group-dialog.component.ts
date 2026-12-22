@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { NbDialogRef } from '@nebular/theme';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 import { Observable, of, forkJoin, concat } from 'rxjs';
@@ -14,7 +14,7 @@ import { startWith, debounceTime, map, catchError, finalize, switchMap } from 'r
 export class EditGroupDialogComponent implements OnInit {
 
   @Input() group: any | null = null;
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   loading = false;
   success = false;
 
@@ -26,7 +26,7 @@ export class EditGroupDialogComponent implements OnInit {
 
   constructor(
     protected dialogRef: NbDialogRef<EditGroupDialogComponent>,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private api: ApiConnectionService,
     private errorHandler: ErrorHandlerService
   ) { }

@@ -1,5 +1,5 @@
 import { Component, Inject, Input, OnInit, Output, EventEmitter, Optional } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, AbstractControl } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, AbstractControl } from '@angular/forms';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 import { finalize } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
@@ -10,7 +10,7 @@ import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.
   templateUrl: './edit-user-dialog.component.html',
 })
 export class EditUserDialogComponent implements OnInit {
-  userForm!: FormGroup;
+  userForm!: UntypedFormGroup;
   @Input() allowRolesSelection: boolean = true;
   @Input() roles: any[] = [];
   // Si se proporciona un objeto de usuario, se utiliza para inicializar el formulario. 
@@ -28,7 +28,7 @@ export class EditUserDialogComponent implements OnInit {
 
   constructor(
     @Optional() protected dialogRef: NbDialogRef<EditUserDialogComponent> | null,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private api: ApiConnectionService,
     private errorHandler: ErrorHandlerService
   ) {}

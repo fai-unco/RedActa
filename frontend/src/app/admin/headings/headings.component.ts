@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { NbDialogService } from '@nebular/theme';
 import { EditHeadingDialogComponent } from './edit-heading-dialog/edit-heading-dialog.component';
 import { ApiConnectionService } from 'src/app/api-connection.service';
@@ -15,14 +15,14 @@ import { ConfirmDialogComponent } from 'src/app/shared/confirm-dialog/confirm-di
 export class HeadingsComponent implements OnInit {
 
   loading!: boolean;
-  headingForm!: FormGroup;
+  headingForm!: UntypedFormGroup;
   headings: any [] = [];
   issuers: any [] = [];
   selectedIssuerId: any;
   currentSettings: any = null; // <-- nueva propiedad para guardar settings actuales
 
   constructor(protected api: ApiConnectionService,
-              protected fb: FormBuilder,
+              protected fb: UntypedFormBuilder,
               protected errorHandler: ErrorHandlerService,
               protected dialogService: NbDialogService) { }
 

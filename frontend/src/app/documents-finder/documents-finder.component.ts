@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiConnectionService } from '../api-connection.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { finalize, forkJoin} from 'rxjs';
 import { DatePipe } from '@angular/common'
 import { ErrorHandlerService } from '../shared/error-handler/error-handler.service';
@@ -18,7 +18,7 @@ export class DocumentsFinderComponent implements OnInit {
 
   documents: any = null; 
   loadingResults = false;
-  searchForm!: FormGroup;
+  searchForm!: UntypedFormGroup;
   documentTypes!: any;
   issuers!: any;
   loadingForm!: boolean;
@@ -26,7 +26,7 @@ export class DocumentsFinderComponent implements OnInit {
   currentUserId!: number;
   
   constructor(private connectionService: ApiConnectionService, 
-              private fb: FormBuilder, 
+              private fb: UntypedFormBuilder, 
               private datePipe: DatePipe,
               private errorHandler: ErrorHandlerService,
               private dialogService: NbDialogService,

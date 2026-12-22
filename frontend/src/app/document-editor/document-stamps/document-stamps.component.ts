@@ -6,7 +6,7 @@ import { ActivatedRoute } from '@angular/router';
 import { DocumentService } from '../../shared/document.service';
 import { Subscription, filter, finalize } from 'rxjs';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 
 @Component({
   selector: 'app-document-stamps',
@@ -18,7 +18,7 @@ export class DocumentStampsComponent implements OnInit {
   documentId: any;
   documentTypeId: any;
   viewState = 'rendering';
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   actionResult: string = '';
   exportOptions = [
     { title: 'Exportar original' },
@@ -40,7 +40,7 @@ export class DocumentStampsComponent implements OnInit {
               private documentService: DocumentService,
               private nbMenuService: NbMenuService,
               private errorHandler: ErrorHandlerService,
-              private fb: FormBuilder) { }
+              private fb: UntypedFormBuilder) { }
 
 
   ngOnInit(): void {
@@ -74,7 +74,7 @@ export class DocumentStampsComponent implements OnInit {
   }
 
   get documentStamps() {
-    return this.form.get('stamps') as FormArray
+    return this.form.get('stamps') as UntypedFormArray
   }
 
   addStamp(item: any,  position?: number) {

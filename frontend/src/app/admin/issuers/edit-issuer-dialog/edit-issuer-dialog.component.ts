@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NbDialogRef } from '@nebular/theme';
 import { finalize } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
@@ -13,13 +13,13 @@ import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.
 export class EditIssuerDialogComponent implements OnInit {
   @Input() issuer: any;
   loading: boolean = false;
-  issuerForm!: FormGroup;
+  issuerForm!: UntypedFormGroup;
   success = false;
   successMsg! : string;
 
   constructor(protected dialogRef: NbDialogRef<EditIssuerDialogComponent>,
               protected api: ApiConnectionService,
-              protected fb: FormBuilder,
+              protected fb: UntypedFormBuilder,
               protected errorHandler: ErrorHandlerService) { }
 
   ngOnInit(): void {
