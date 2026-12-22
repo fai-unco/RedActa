@@ -6,9 +6,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-issuer-settings-dialog',
-  templateUrl: './issuer-settings-dialog.component.html',
-  styleUrls: ['./issuer-settings-dialog.component.scss']
+    selector: 'app-issuer-settings-dialog',
+    templateUrl: './issuer-settings-dialog.component.html',
+    styleUrls: ['./issuer-settings-dialog.component.scss'],
+    standalone: false
 })
 export class IssuerSettingsDialogComponent implements OnInit {
   @Input() issuer: any;

@@ -9,9 +9,10 @@ import { UsersChangesNotifierService } from '../users-changes-notifier.service';
 import { ConfirmDialogComponent } from 'src/app/shared/confirm-dialog/confirm-dialog.component';
 
 @Component({
-  selector: 'app-account-search-tab',
-  templateUrl: './account-search-tab.component.html',
-  styleUrls: ['./account-search-tab.component.scss']
+    selector: 'app-account-search-tab',
+    templateUrl: './account-search-tab.component.html',
+    styleUrls: ['./account-search-tab.component.scss'],
+    standalone: false
 })
 export class AccountSearchTabComponent implements OnInit {
   roles: any[] = [];

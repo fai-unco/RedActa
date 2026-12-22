@@ -9,10 +9,11 @@ import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.
 import { ItemSelectorComponent } from 'src/app/shared/item-selector/item-selector.component';
 
 @Component({
-  selector: 'app-document-content',
-  templateUrl: './document-content.component.html',
-  styleUrls: ['./document-content.component.scss',],
-  providers: [DatePipe]
+    selector: 'app-document-content',
+    templateUrl: './document-content.component.html',
+    styleUrls: ['./document-content.component.scss',],
+    providers: [DatePipe],
+    standalone: false
 })
 
 export class DocumentContentComponent implements OnInit {

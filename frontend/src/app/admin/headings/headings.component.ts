@@ -8,9 +8,10 @@ import { finalize  , forkJoin } from 'rxjs';
 import { ConfirmDialogComponent } from 'src/app/shared/confirm-dialog/confirm-dialog.component';
 
 @Component({
-  selector: 'app-headings',
-  templateUrl: './headings.component.html',
-  styleUrls: ['./headings.component.scss']
+    selector: 'app-headings',
+    templateUrl: './headings.component.html',
+    styleUrls: ['./headings.component.scss'],
+    standalone: false
 })
 export class HeadingsComponent implements OnInit {
 

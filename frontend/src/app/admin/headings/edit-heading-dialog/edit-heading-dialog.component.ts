@@ -6,9 +6,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-edit-heading-dialog',
-  templateUrl: './edit-heading-dialog.component.html',
-  styleUrls: ['./edit-heading-dialog.component.scss']
+    selector: 'app-edit-heading-dialog',
+    templateUrl: './edit-heading-dialog.component.html',
+    styleUrls: ['./edit-heading-dialog.component.scss'],
+    standalone: false
 })
 export class EditHeadingDialogComponent implements OnInit {
 

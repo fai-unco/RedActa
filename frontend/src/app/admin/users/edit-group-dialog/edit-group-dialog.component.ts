@@ -7,9 +7,10 @@ import { Observable, of, forkJoin, concat } from 'rxjs';
 import { startWith, debounceTime, map, catchError, finalize, switchMap } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-edit-group-dialog',
-  templateUrl: './edit-group-dialog.component.html',
-  styleUrls: ['./edit-group-dialog.component.scss']
+    selector: 'app-edit-group-dialog',
+    templateUrl: './edit-group-dialog.component.html',
+    styleUrls: ['./edit-group-dialog.component.scss'],
+    standalone: false
 })
 export class EditGroupDialogComponent implements OnInit {
 

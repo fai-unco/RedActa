@@ -5,8 +5,9 @@ import { AuthService } from '../auth-core/auth.service';
 import { finalize } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-reset-password',
-  templateUrl: './reset-password.component.html'
+    selector: 'app-reset-password',
+    templateUrl: './reset-password.component.html',
+    standalone: false
 })
 export class ResetPasswordComponent implements OnInit {
   form!: UntypedFormGroup;

@@ -7,9 +7,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-stamps-manager',
-  templateUrl: './stamps-manager.component.html',
-  styleUrls: ['./stamps-manager.component.scss']
+    selector: 'app-stamps-manager',
+    templateUrl: './stamps-manager.component.html',
+    styleUrls: ['./stamps-manager.component.scss'],
+    standalone: false
 })
 export class StampsManagerComponent implements OnInit {
 

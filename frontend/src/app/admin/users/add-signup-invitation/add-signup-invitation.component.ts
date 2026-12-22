@@ -6,9 +6,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-add-signup-invitation',
-  templateUrl: './add-signup-invitation.component.html',
-  styleUrls: ['./add-signup-invitation.component.scss']
+    selector: 'app-add-signup-invitation',
+    templateUrl: './add-signup-invitation.component.html',
+    styleUrls: ['./add-signup-invitation.component.scss'],
+    standalone: false
 })
 export class AddSignupInvitationComponent implements OnInit {
 

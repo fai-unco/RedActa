@@ -5,9 +5,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-stamp-selector',
-  templateUrl: './stamp-selector.component.html',
-  styleUrls: ['./stamp-selector.component.scss']
+    selector: 'app-stamp-selector',
+    templateUrl: './stamp-selector.component.html',
+    styleUrls: ['./stamp-selector.component.scss'],
+    standalone: false
 })
 export class StampSelectorComponent implements OnInit {
 

@@ -6,9 +6,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-edit-shared-access',
-  templateUrl: './edit-shared-access.component.html',
-  styleUrls: ['./edit-shared-access.component.scss']
+    selector: 'app-edit-shared-access',
+    templateUrl: './edit-shared-access.component.html',
+    styleUrls: ['./edit-shared-access.component.scss'],
+    standalone: false
 })
 export class EditSharedAccessComponent implements OnInit {
 

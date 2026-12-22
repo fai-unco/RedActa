@@ -10,9 +10,10 @@ import { AuthService } from '../auth/auth-core/auth.service';
 
 
 @Component({
-  selector: 'app-documents-finder',
-  templateUrl: './documents-finder.component.html',
-  styleUrls: ['./documents-finder.component.scss']
+    selector: 'app-documents-finder',
+    templateUrl: './documents-finder.component.html',
+    styleUrls: ['./documents-finder.component.scss'],
+    standalone: false
 })
 export class DocumentsFinderComponent implements OnInit {
 

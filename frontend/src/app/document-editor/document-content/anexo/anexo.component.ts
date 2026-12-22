@@ -5,9 +5,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-anexo',
-  templateUrl: './anexo.component.html',
-  styleUrls: ['./anexo.component.scss']
+    selector: 'app-anexo',
+    templateUrl: './anexo.component.html',
+    styleUrls: ['./anexo.component.scss'],
+    standalone: false
 })
 export class AnexoComponent implements OnInit, OnDestroy {
 

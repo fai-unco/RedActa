@@ -4,8 +4,9 @@ import { AuthService } from '../auth-core/auth.service';
 import { finalize } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-forgot-password',
-  templateUrl: './forgot-password.component.html',
+    selector: 'app-forgot-password',
+    templateUrl: './forgot-password.component.html',
+    standalone: false
 })
 export class ForgotPasswordComponent {
   form: UntypedFormGroup;

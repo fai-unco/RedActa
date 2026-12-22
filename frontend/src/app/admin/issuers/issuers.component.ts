@@ -8,9 +8,10 @@ import { EditIssuerDialogComponent } from './edit-issuer-dialog/edit-issuer-dial
 import { ConfirmDialogComponent } from 'src/app/shared/confirm-dialog/confirm-dialog.component';
 
 @Component({
-  selector: 'app-issuers',
-  templateUrl: './issuers.component.html',
-  styleUrls: ['./issuers.component.scss']
+    selector: 'app-issuers',
+    templateUrl: './issuers.component.html',
+    styleUrls: ['./issuers.component.scss'],
+    standalone: false
 })
 export class IssuersComponent implements OnInit {
 

@@ -9,9 +9,10 @@ import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.
 import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 
 @Component({
-  selector: 'app-document-stamps',
-  templateUrl: './document-stamps.component.html',
-  styleUrls: ['./document-stamps.component.scss']
+    selector: 'app-document-stamps',
+    templateUrl: './document-stamps.component.html',
+    styleUrls: ['./document-stamps.component.scss'],
+    standalone: false
 })
 export class DocumentStampsComponent implements OnInit {
 

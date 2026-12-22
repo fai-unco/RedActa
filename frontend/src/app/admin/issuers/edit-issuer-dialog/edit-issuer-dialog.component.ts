@@ -6,9 +6,10 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-edit-issuer-dialog',
-  templateUrl: './edit-issuer-dialog.component.html',
-  styleUrls: ['./edit-issuer-dialog.component.scss']
+    selector: 'app-edit-issuer-dialog',
+    templateUrl: './edit-issuer-dialog.component.html',
+    styleUrls: ['./edit-issuer-dialog.component.scss'],
+    standalone: false
 })
 export class EditIssuerDialogComponent implements OnInit {
   @Input() issuer: any;

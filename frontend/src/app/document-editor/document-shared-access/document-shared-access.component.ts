@@ -10,9 +10,10 @@ import { EditSharedAccessComponent } from './edit-shared-access/edit-shared-acce
 import { AuthService } from 'src/app/auth/auth-core/auth.service';
 
 @Component({
-  selector: 'app-document-shared-access',
-  templateUrl: './document-shared-access.component.html',
-  styleUrls: ['./document-shared-access.component.scss']
+    selector: 'app-document-shared-access',
+    templateUrl: './document-shared-access.component.html',
+    styleUrls: ['./document-shared-access.component.scss'],
+    standalone: false
 })
 export class DocumentSharedAccessComponent implements OnInit {
   documentId: any;
