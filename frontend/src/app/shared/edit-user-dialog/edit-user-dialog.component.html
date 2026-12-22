@@ -5,7 +5,7 @@
     @if (!saveSuccess) {
       <form [formGroup]="userForm">
         @if (user) {
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Nombre</label>
             <input nbInput fullWidth formControlName="name" placeholder="Nombre">
             @if (userForm.get('name')?.invalid && userForm.get('name')?.touched) {
@@ -18,7 +18,7 @@
           </div>
         }
         @if (user) {
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Apellido</label>
             <input nbInput fullWidth formControlName="lastName" placeholder="Apellido">
             @if (userForm.get('lastName')?.invalid && userForm.get('lastName')?.touched) {
@@ -30,7 +30,7 @@
             }
           </div>
         }
-        <div class="form-group">
+        <div class="mb-3">
           <label class="label col-form-label">Email</label>
           <input nbInput fullWidth formControlName="email" placeholder="Email">
           @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
@@ -45,7 +45,7 @@
           }
         </div>
         @if (user) {
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Contraseña</label>
             <nb-form-field>
               <input [type]="getPasswordFieldType('password')" nbInput fullWidth formControlName="password" placeholder="Contraseña">
@@ -66,7 +66,7 @@
           </div>
         }
         @if (user) {
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Confirmar contraseña</label>
             <nb-form-field>
               <input [type]="getPasswordFieldType('passwordConfirmation')" nbInput fullWidth formControlName="passwordConfirmation" placeholder="Confirmar contraseña">
@@ -85,7 +85,7 @@
           </div>
         }
         @if (user && allowRolesSelection) {
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Rol</label>
             <nb-select fullWidth placeholder="Rol" formControlName="role">
               @for (role of roles; track role) {
@@ -109,7 +109,7 @@
 @if (!loading) {
   <nb-card-footer class="d-flex justify-content-end" style="gap: 0.5rem;">
     @if (!saveSuccess) {
-      <button nbButton status="primary" class="mr-2" (click)="submit()" [disabled]="userForm.invalid">Aceptar</button>
+      <button nbButton status="primary" class="me-2" (click)="submit()" [disabled]="userForm.invalid">Aceptar</button>
     }
     @if (!saveSuccess) {
       <button nbButton status="basic" (click)="close()">Cancelar</button>

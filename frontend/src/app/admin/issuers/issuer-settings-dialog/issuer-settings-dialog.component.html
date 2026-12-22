@@ -6,7 +6,7 @@
     @if (!loading) {
       @if (!success) {
         <form [formGroup]="settingsForm">
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Inicio de sección </label>
             <nb-select fullWidth formControlName="suggestedOperativeSectionBeginningId" placeholder="Seleccionar inicio de sección"
               [(selected)]="settingsForm.value.suggestedOperativeSectionBeginningId">
@@ -15,7 +15,7 @@
               }
             </nb-select>
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Membrete</label>
             <nb-select fullWidth formControlName="suggestedHeadingId" placeholder="Seleccionar membrete"
               [(selected)]="settingsForm.value.suggestedHeadingId">
@@ -24,7 +24,7 @@
               }
             </nb-select>
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Sello de copia fiel</label>
             <nb-select fullWidth formControlName="suggestedTrueCopyStampId" placeholder="Seleccionar sello de copia fiel"
               [(selected)]="settingsForm.value.suggestedTrueCopyStampId">
@@ -33,15 +33,15 @@
               }
             </nb-select>
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Último artículo sugerido en sección operativa</label>
             <app-text-editor formControlName="suggestedOperativeSectionLastArticle" placeholder="Ingresar último artículo sugerido en sección operativa"></app-text-editor>
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Frase inicial sugerida</label>
             <input nbInput fullWidth formControlName="suggestedStartingPhrase" placeholder="Ingresar frase inicial sugerida">
           </div>
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Frase de cierre sugerida</label>
             <input nbInput fullWidth formControlName="suggestedPartingPhrase" placeholder="Ingresar frase de cierre sugerida">
           </div>

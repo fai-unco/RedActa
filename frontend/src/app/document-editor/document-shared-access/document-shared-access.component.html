@@ -33,7 +33,7 @@
                 <div class="d-flex justify-content-between">
                   Accesos a este documento
                   <div class="d-flex align-items-center text-align-center">
-                    <div class="mr-2" nbTooltip="Añadir acceso">
+                    <div class="me-2" nbTooltip="Añadir acceso">
                       <button class="ghost-btn" nbButton ghost (click)="addDocumentSharedAccess()">
                         <nb-icon icon="plus-outline" status="primary"></nb-icon>
                       </button>
@@ -48,7 +48,7 @@
                       <div class="d-flex flex-column">
                         <div>
                           <nb-icon icon="person-outline"></nb-icon>
-                          <b class="ml-2">{{owner['name']}} {{owner['lastName']}}</b>
+                          <b class="ms-2">{{owner['name']}} {{owner['lastName']}}</b>
                         </div>
                         <div>
                           Posee la propiedad de este documento
@@ -70,13 +70,13 @@
                               <nb-icon icon="people-outline"></nb-icon>
                             }
                             @if (sharedAccess.resourceType === 'redactaUser') {
-                              <b class="ml-2"
+                              <b class="ms-2"
                                 >
                                 {{ getSharedAccessName(sharedAccess) }}
                               </b>
                             }
                             @if (sharedAccess.resourceType === 'group') {
-                              <b class="ml-2"
+                              <b class="ms-2"
                                 [nbPopover]="groupMembersTemplate"
                                 [nbPopoverContext]="getGroupMembers(sharedAccess.resourceId)"
                                 nbPopoverTrigger="hover"
@@ -87,11 +87,11 @@
                           </div>
                           <div>
                             Modo de acceso: {{getAccessMode(sharedAccess.accessModeId)?.label}}
-                            <button nbButton class="ml-2" size="tiny" status="primary" (click)="changeAccessMode(sharedAccess.id)">Cambiar</button>
+                            <button nbButton class="ms-2" size="tiny" status="primary" (click)="changeAccessMode(sharedAccess.id)">Cambiar</button>
                           </div>
                         </div>
                         <div class="d-flex">
-                          <div class="mr-2" nbTooltip="Eliminar">
+                          <div class="me-2" nbTooltip="Eliminar">
                             <button class="ghost-btn" nbButton ghost>
                               <nb-icon icon="close-outline" status="primary" (click)="removeDocumentSharedAccess(sharedAccess)"></nb-icon>
                             </button>
@@ -119,7 +119,7 @@
     <nb-card-header>Enlace para compartir el documento</nb-card-header>
     <nb-card-body>{{data}}</nb-card-body>
     <nb-card-footer>
-      <button nbButton status="primary" class="mr-4" (click)="copyShareLink()">Copiar enlace</button>
+      <button nbButton status="primary" class="me-4" (click)="copyShareLink()">Copiar enlace</button>
       <button nbButton (click)="ref.close()">Cerrar</button>
     </nb-card-footer>
   </nb-card>

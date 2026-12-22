@@ -7,7 +7,7 @@
   </div>
 </div>
 <div class="d-flex mb-4">
-  <div class="d-flex flex-column justify-content-center mr-2">Seleccionar dependencia:</div>
+  <div class="d-flex flex-column justify-content-center me-2">Seleccionar dependencia:</div>
   <nb-select placeholder="Seleccionar dependencia" [(selected)]="selectedIssuerId" >
     @for (issuer of issuers; track issuer) {
       <nb-option (click)="selectIssuer(issuer.id)" [value]="issuer.id">{{issuer.description}}</nb-option>

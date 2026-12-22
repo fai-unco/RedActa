@@ -71,7 +71,7 @@ export class EditSharedAccessComponent implements OnInit {
       .subscribe({
         next: _ => {
           this.success = true;
-          setTimeout(_ => this.close(), 2000);
+          setTimeout(() => this.close(), 2000);
         },
         error: e =>  this.errorHandler.handle(e)
       })

@@ -13,16 +13,16 @@
               <div class="d-flex align-items-center text-align-center">
                 @if (!submitting) {
                   @if (actionResult) {
-                    <div class="mr-2 action-result fade-out">
+                    <div class="me-2 action-result fade-out">
                       {{actionResult}}
                     </div>
                   }
-                  <div class="mr-2" nbTooltip="Crear copia a partir del documento actual">
+                  <div class="me-2" nbTooltip="Crear copia a partir del documento actual">
                     <button class="ghost-btn" nbButton ghost (click)="cloneDocument()">
                       <nb-icon icon="copy-outline" status="primary"></nb-icon>
                     </button>
                   </div>
-                  <div class="mr-2" nbTooltip="Guardar cambios">
+                  <div class="me-2" nbTooltip="Guardar cambios">
                     <button class="ghost-btn" nbButton ghost (click)="submit()">
                       <nb-icon icon="save-outline" status="primary"></nb-icon>
                     </button>
@@ -52,18 +52,18 @@
             <nb-card>
               <nb-card-header>Datos primarios</nb-card-header>
               <nb-card-body>
-                <div class="form-group">
+                <div class="mb-3">
                   <label class="label col-form-label">Nombre del documento</label>
                   <input nbInput fullWidth formControlName="name" placeholder="Ingresar nombre">
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <label class="label col-form-label">Tipo de documento</label>
                   <p><strong>{{documentType.description}}</strong></p>
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <label class="label col-form-label">Dependencia emisora</label>
                   <div class="d-flex">
-                    <p class="mb-0 mr-4"><strong>{{issuerName}}</strong></p>
+                    <p class="mb-0 me-4"><strong>{{issuerName}}</strong></p>
                     <button nbButton class="p" size="tiny" status="primary" (click)="changeIssuer()">Cambiar</button>
                   </div>
                   <!--input fullWidth [ngModel]="issuerName" [ngModelOptions]="{standalone: true}" (ngModelChange)="onIssuerNameChange($event)" nbInput placeholder="Ingresar emisor"  [nbAutocomplete]="autoControl" />
@@ -79,7 +79,7 @@
               <nb-card>
                 <nb-card-header>Encabezado</nb-card-header>
                 <nb-card-body>
-                  <div class="form-group">
+                  <div class="mb-3">
                     <label class="label col-form-label">Membrete</label>
                     <nb-select fullWidth placeholder="Seleccionar membrete" [formControl]="headingIdFc">
                       @for (item of headings; track item) {
@@ -89,13 +89,13 @@
                   </div>
                   <div class="row">
                     <div class="col-sm-6">
-                      <div class="form-group">
+                      <div class="mb-3">
                         <label class="label col-form-label">Número</label>
                         <input type="number" nbInput fullWidth formControlName="number" placeholder="Ingresar número">
                       </div>
                     </div>
                     <div class="col-sm-6">
-                      <div class="form-group">
+                      <div class="mb-3">
                         <label class="label col-form-label">Fecha de emisión</label>
                         <input nbInput fullWidth [nbDatepicker]="datepicker" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDate" (keydown)="$event.preventDefault()">
                         <nb-datepicker #datepicker format="dd/MM/yyyy"></nb-datepicker>
@@ -103,13 +103,13 @@
                     </div>
                   </div>
                   @if ([4, 5, 6].includes(documentType.id)) {
-                    <div class="form-group">
+                    <div class="mb-3">
                       <label class="label col-form-label">Asunto</label>
                       <input  nbInput fullWidth placeholder="Ingresar asunto" formControlName="subject">
                     </div>
                   }
                   @if ([5, 6].includes(documentType.id)) {
-                    <div class="form-group">
+                    <div class="mb-3">
                       <label class="label col-form-label">Destinatario</label>
                       <textarea nbInput fullWidth placeholder="Ingresar destinatario" formControlName="destinatary"></textarea>
                     </div>
@@ -140,7 +140,7 @@
                         Sección operativa
                       </nb-card-header>
                       <nb-card-body>
-                        <div class="form-group">
+                        <div class="mb-3">
                           <label class="label col-form-label">Inicio de sección operativa</label>
                           <nb-select fullWidth placeholder="Seleccionar inicio" [formControl]="operativeSectionBeginningIdFc">
                             @for (item of operativeSectionBeginnings; track item) {
@@ -158,10 +158,10 @@
                                 </button>
                               </div>
                             </div>
-                            <app-text-editor class="full-width pr-2" [formControlName]="i" [placeholder]="hints['articulos']"></app-text-editor>
+                            <app-text-editor class="full-width pe-2" [formControlName]="i" [placeholder]="hints['articulos']"></app-text-editor>
                           }
                           <div class="d-flex justify-content-end">
-                            <button class="mr-2" nbButton ghost (click)="addArticulo('', getBodyFormArray('articulos').controls.length)" nbTooltip="Agregar artículo a continuación">
+                            <button class="me-2" nbButton ghost (click)="addArticulo('', getBodyFormArray('articulos').controls.length)" nbTooltip="Agregar artículo a continuación">
                               <nb-icon icon="plus-outline" status="primary"></nb-icon>
                             </button>
                           </div>
@@ -199,7 +199,7 @@
                     Anexos
                   </nb-card-header>
                   <nb-card-body>
-                    <div class="form-group">
+                    <div class="mb-3">
                       <nb-checkbox [checked]="hasAnexoUnico" (checkedChange)="hasAnexoUnicoOnChange($event)">Tiene anexo único?</nb-checkbox>
                     </div>
                     @for (item of anexosData; track item; let i = $index) {
@@ -227,7 +227,7 @@
   <nb-card>
     <nb-card-header>Eliminar {{data.item}} {{data.index+1}}?</nb-card-header>
     <nb-card-footer>
-      <button nbButton status="danger" (click)="ref.close(true)" class="mr-4">Eliminar</button>
+      <button nbButton status="danger" (click)="ref.close(true)" class="me-4">Eliminar</button>
       <button nbButton (click)="ref.close(false)">Cancelar</button>
     </nb-card-footer>
   </nb-card>

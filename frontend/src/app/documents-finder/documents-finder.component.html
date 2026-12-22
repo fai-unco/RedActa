@@ -10,7 +10,7 @@
             <nb-card-header>Ingresar parámetros de búsqueda</nb-card-header>
                 <nb-card-body>
                     <form [formGroup]="searchForm" (ngSubmit)="search()">
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label class="label col-form-label">Origen del documento</label>
                             <nb-radio-group formControlName="shared">
                                 <nb-radio value="0">Creado por mí</nb-radio>
@@ -18,7 +18,7 @@
                             </nb-radio-group>
                         </div>
                          @if (searchForm.get('shared')?.value == '1') {
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label class="label col-form-label">Usuario que compartió</label>
                                 <nb-select fullWidth placeholder="Seleccionar usuario" formControlName="sharedBy">
                                     <nb-option value="*">Cualquiera</nb-option>
@@ -30,19 +30,19 @@
                                 </nb-select>
                             </div>
                         }
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label class="label col-form-label">Palabras claves</label>
                             <input nbInput fullWidth formControlName="keywords" placeholder="Ingresar palabras claves">
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label class="label col-form-label">Número</label>
                             <input type="number" nbInput fullWidth formControlName="number" placeholder="Ingresar número">
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label class="label col-form-label">Nombre</label>
                             <input nbInput fullWidth formControlName="name" placeholder="Ingresar nombre">
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label class="label col-form-label">Tipo de documento</label>
                             <nb-select fullWidth placeholder="Seleccionar tipo de documento" formControlName="documentTypeId">
                                 @for (item of documentTypes; track $index) {
@@ -51,7 +51,7 @@
                                 <nb-option value="*">Todos</nb-option>
                             </nb-select>
                         </div>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <label class="label col-form-label">Dependencia emisora</label>
                             <nb-select fullWidth placeholder="Seleccionar dependencia" formControlName="issuerId">
                                 @for (item of issuers; track $index) {
@@ -62,14 +62,14 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <div class="form-group">
+                                <div class="mb-3">
                                     <label class="label col-form-label">Fecha de emisión (desde)</label>
                                     <input nbInput fullWidth [nbDatepicker]="datepickerStart" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDateStart" (keydown)="$event.preventDefault()">
                                     <nb-datepicker #datepickerStart format="dd/MM/yyyy"></nb-datepicker>
                                 </div>
                             </div>
                             <div class="col-sm-6">
-                                <div class="form-group">
+                                <div class="mb-3">
                                     <label class="label col-form-label">Fecha de emisión (hasta)</label>
                                     <input nbInput fullWidth [nbDatepicker]="datepickerEnd" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDateEnd" (keydown)="$event.preventDefault()">
                                     <nb-datepicker #datepickerEnd format="dd/MM/yyyy"></nb-datepicker>

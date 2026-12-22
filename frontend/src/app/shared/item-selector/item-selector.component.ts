@@ -3,7 +3,6 @@ import { NbDialogRef } from '@nebular/theme';
 import { Observable, of } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from '../error-handler/error-handler.service';
-import { throws } from 'assert';
 
 @Component({
     selector: 'app-item-selector',

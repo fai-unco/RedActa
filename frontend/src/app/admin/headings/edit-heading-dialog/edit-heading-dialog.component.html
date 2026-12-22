@@ -5,7 +5,7 @@
   <nb-card-body>
     @if (!loading && !success) {
       @if (!heading) {
-        <div class="form-group">
+        <div class="mb-3">
           <label class="label col-form-label">Dependencia</label>
           <nb-select fullWidth placeholder="Seleccionar dependencia" [(selected)]="issuerId" >
             @for (issuer of issuers; track issuer) {
@@ -21,7 +21,7 @@
       }
       @if (!success) {
         <form [formGroup]="headingForm">
-          <div class="form-group">
+          <div class="mb-3">
             <label class="label col-form-label">Descripción del membrete</label>
             <input nbInput fullWidth formControlName="description" placeholder="Ingresar descripcion del membrete">
             @if (headingForm.get('description')?.invalid && headingForm.get('description')?.touched) {
@@ -32,12 +32,12 @@
           </div>
         </form>
       }
-      <div class="form-group">
+      <div class="mb-3">
         <label class="label col-form-label">Contenido del membrete</label>
         @if (file) {
           <div>
             Archivo subido: {{file.filename || file.name}}
-            <button class="ghost-btn ml-2" nbButton ghost nbTooltip="Eliminar archivo" (click)="deleteFile()">
+            <button class="ghost-btn ms-2" nbButton ghost nbTooltip="Eliminar archivo" (click)="deleteFile()">
               <nb-icon icon="close-outline" status="primary"></nb-icon>
             </button>
           </div>

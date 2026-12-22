@@ -8,19 +8,19 @@
         <form [formGroup]="searchForm" (ngSubmit)="search()">
           <div class="row">
             <div class="col-md-4">
-              <div class="form-group">
+              <div class="mb-3">
                 <label class="label col-form-label">Nombre(s)</label>
                 <input nbInput fullWidth formControlName="name" placeholder="Ingresar nombre(s)">
               </div>
             </div>
             <div class="col-md-4">
-              <div class="form-group">
+              <div class="mb-3">
                 <label class="label col-form-label">Apellido(s)</label>
                 <input nbInput fullWidth formControlName="lastName" placeholder="Ingresar apellido(s)">
               </div>
             </div>
             <div class="col-md-4">
-              <div class="form-group">
+              <div class="mb-3">
                 <label class="label col-form-label">Email</label>
                 <input type="email" formControlName="email" nbInput fullWidth placeholder="Ingresar email">
               </div>
@@ -28,7 +28,7 @@
           </div>
           <div class="row">
             <div class="col-md-4">
-              <div class="form-group">
+              <div class="mb-3">
                 <label class="label col-form-label">Rol</label>
                 <nb-select fullWidth placeholder="Seleccionar rol" formControlName="role">
                   @for (item of roles; track item) {
@@ -39,7 +39,7 @@
               </div>
             </div>
             <div class="col-md-4">
-              <div class="form-group">
+              <div class="mb-3">
                 <label class="label col-form-label">Estado</label>
                 <nb-select fullWidth formControlName="includeInactive">
                   <nb-option value="false">Activas</nb-option>
@@ -67,7 +67,7 @@
                 <div class="d-flex flex-column">
                   <div>
                     <nb-icon icon="person-outline"></nb-icon>
-                    <b class="ml-2">{{user['name']}} {{user['lastName']}}</b>
+                    <b class="ms-2">{{user['name']}} {{user['lastName']}}</b>
                   </div>
                   <div>
                     {{user['email']}}
