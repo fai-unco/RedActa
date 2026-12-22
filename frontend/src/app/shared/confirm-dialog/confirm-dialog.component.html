@@ -1,16 +1,30 @@
-<nb-card class="h-100" *ngIf="loading" [nbSpinner]="true" nbSpinnerStatus="primary">
+@if (loading) {
+  <nb-card class="h-100" [nbSpinner]="true" nbSpinnerStatus="primary">
     <nb-card-body></nb-card-body>
-</nb-card>
-<nb-card *ngIf="!loading">
-  <nb-card-body>
-    <div *ngIf="!success" [innerHTML]="message"></div>
-    <div class="text-success text-center" *ngIf="success">
-      Operación realizada con éxito
-    </div>
-  </nb-card-body>
-  <nb-card-footer class="d-flex justify-content-end" style="gap: .5rem;">
-    <button *ngIf="!success" nbButton [status]="submitType" (click)="confirm()">{{submitBtnLabel}}</button>
-    <button *ngIf="!success" nbButton status="basic" (click)="cancel()">Cancelar</button>
-    <button *ngIf="success" nbButton status="primary" (click)="close()">Cerrar</button>
-  </nb-card-footer>
-</nb-card>
+  </nb-card>
+}
+@if (!loading) {
+  <nb-card>
+    <nb-card-body>
+      @if (!success) {
+        <div [innerHTML]="message"></div>
+      }
+      @if (success) {
+        <div class="text-success text-center">
+          Operación realizada con éxito
+        </div>
+      }
+    </nb-card-body>
+    <nb-card-footer class="d-flex justify-content-end" style="gap: .5rem;">
+      @if (!success) {
+        <button nbButton [status]="submitType" (click)="confirm()">{{submitBtnLabel}}</button>
+      }
+      @if (!success) {
+        <button nbButton status="basic" (click)="cancel()">Cancelar</button>
+      }
+      @if (success) {
+        <button nbButton status="primary" (click)="close()">Cerrar</button>
+      }
+    </nb-card-footer>
+  </nb-card>
+}

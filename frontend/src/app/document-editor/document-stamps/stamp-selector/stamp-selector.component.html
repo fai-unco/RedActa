@@ -1,15 +1,21 @@
-<nb-card class="h-100" *ngIf="viewState == 'loading'" [nbSpinner]="true" nbSpinnerStatus="primary">
+@if (viewState == 'loading') {
+  <nb-card class="h-100" [nbSpinner]="true" nbSpinnerStatus="primary">
     <nb-card-body></nb-card-body>
   </nb-card>
-<nb-card class="h-100" *ngIf="viewState == 'rendering'">
+}
+@if (viewState == 'rendering') {
+  <nb-card class="h-100">
     <nb-card-header>Agregar sello</nb-card-header>
     <nb-card-body>
-        <nb-select fullWidth placeholder="Seleccionar sello" [(ngModel)]="selectedStampIndex">
-            <nb-option *ngFor="let stamp of stamps; let i = index" [value]="i">{{stamp.description}}</nb-option>
-        </nb-select>
+      <nb-select fullWidth placeholder="Seleccionar sello" [(ngModel)]="selectedStampIndex">
+        @for (stamp of stamps; track stamp; let i = $index) {
+          <nb-option [value]="i">{{stamp.description}}</nb-option>
+        }
+      </nb-select>
     </nb-card-body>
     <nb-card-footer>
-        <button nbButton status="primary" (click)="close(true)" class="mr-4">Guardar</button>
-        <button nbButton (click)="close()">Cancelar</button>
+      <button nbButton status="primary" (click)="close(true)" class="mr-4">Guardar</button>
+      <button nbButton (click)="close()">Cancelar</button>
     </nb-card-footer>
-</nb-card>
+  </nb-card>
+}

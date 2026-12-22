@@ -1,109 +1,131 @@
-<nb-card class="h-100" *ngIf="loadingForm" [nbSpinner]="true" nbSpinnerStatus="primary">
-    <nb-card-body></nb-card-body>
-</nb-card>
-<form *ngIf="!loadingForm">
-    <h1>Buscador de documentos</h1>
-    <nb-card>
-        <nb-card-header>Ingresar parámetros de búsqueda</nb-card-header>
-            <nb-card-body>
-                <form [formGroup]="searchForm" (ngSubmit)="search()">
-                    <div class="form-group">
-                        <label class="label col-form-label">Origen del documento</label>
-                        <nb-radio-group formControlName="shared">
-                            <nb-radio value="0">Creado por mí</nb-radio>
-                            <nb-radio value="1">Compartido conmigo</nb-radio>
-                        </nb-radio-group>
-                    </div>
-                     <div class="form-group" *ngIf="searchForm.get('shared')?.value == '1'">
-                        <label class="label col-form-label">Usuario que compartió</label>
-                        <nb-select fullWidth placeholder="Seleccionar usuario" formControlName="sharedBy">
-                            <nb-option value="*">Cualquiera</nb-option>
-                            <nb-option *ngFor="let user of redactaUsers" [value]="user.id">
-                                {{user.name}} {{user.lastName}}
-                            </nb-option>
-                        </nb-select>
-                    </div>
-                    <div class="form-group">
-                        <label class="label col-form-label">Palabras claves</label>
-                        <input nbInput fullWidth formControlName="keywords" placeholder="Ingresar palabras claves">
-                    </div>
-                    <div class="form-group">
-                        <label class="label col-form-label">Número</label>
-                        <input type="number" nbInput fullWidth formControlName="number" placeholder="Ingresar número">
-                    </div>
-                    <div class="form-group">
-                        <label class="label col-form-label">Nombre</label>
-                        <input nbInput fullWidth formControlName="name" placeholder="Ingresar nombre">
-                    </div>
-                    <div class="form-group">
-                        <label class="label col-form-label">Tipo de documento</label>
-                        <nb-select fullWidth placeholder="Seleccionar tipo de documento" formControlName="documentTypeId">
-                            <nb-option *ngFor="let item of documentTypes" [value]="item.id">{{item.description}}</nb-option>
-                            <nb-option value="*">Todos</nb-option>
-                        </nb-select>
-                    </div>
-                    <div class="form-group">
-                        <label class="label col-form-label">Dependencia emisora</label>
-                        <nb-select fullWidth placeholder="Seleccionar dependencia" formControlName="issuerId">
-                            <nb-option *ngFor="let item of issuers" [value]="item.id">{{item.description}}</nb-option>
-                            <nb-option value="*">Todas</nb-option>
-                        </nb-select>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-6">
+@if (loadingForm) {
+    <nb-card class="h-100" [nbSpinner]="true" nbSpinnerStatus="primary">
+        <nb-card-body></nb-card-body>
+    </nb-card>
+}
+@if (!loadingForm) {
+    <form>
+        <h1>Buscador de documentos</h1>
+        <nb-card>
+            <nb-card-header>Ingresar parámetros de búsqueda</nb-card-header>
+                <nb-card-body>
+                    <form [formGroup]="searchForm" (ngSubmit)="search()">
+                        <div class="form-group">
+                            <label class="label col-form-label">Origen del documento</label>
+                            <nb-radio-group formControlName="shared">
+                                <nb-radio value="0">Creado por mí</nb-radio>
+                                <nb-radio value="1">Compartido conmigo</nb-radio>
+                            </nb-radio-group>
+                        </div>
+                         @if (searchForm.get('shared')?.value == '1') {
                             <div class="form-group">
-                                <label class="label col-form-label">Fecha de emisión (desde)</label>
-                                <input nbInput fullWidth [nbDatepicker]="datepickerStart" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDateStart" (keydown)="$event.preventDefault()">
-                                <nb-datepicker #datepickerStart format="dd/MM/yyyy"></nb-datepicker>
+                                <label class="label col-form-label">Usuario que compartió</label>
+                                <nb-select fullWidth placeholder="Seleccionar usuario" formControlName="sharedBy">
+                                    <nb-option value="*">Cualquiera</nb-option>
+                                    @for (user of redactaUsers; track $index) {
+                                        <nb-option [value]="user.id">
+                                            {{user.name}} {{user.lastName}}
+                                        </nb-option>
+                                    }
+                                </nb-select>
+                            </div>
+                        }
+                        <div class="form-group">
+                            <label class="label col-form-label">Palabras claves</label>
+                            <input nbInput fullWidth formControlName="keywords" placeholder="Ingresar palabras claves">
+                        </div>
+                        <div class="form-group">
+                            <label class="label col-form-label">Número</label>
+                            <input type="number" nbInput fullWidth formControlName="number" placeholder="Ingresar número">
+                        </div>
+                        <div class="form-group">
+                            <label class="label col-form-label">Nombre</label>
+                            <input nbInput fullWidth formControlName="name" placeholder="Ingresar nombre">
+                        </div>
+                        <div class="form-group">
+                            <label class="label col-form-label">Tipo de documento</label>
+                            <nb-select fullWidth placeholder="Seleccionar tipo de documento" formControlName="documentTypeId">
+                                @for (item of documentTypes; track $index) {
+                                    <nb-option [value]="item.id">{{item.description}}</nb-option>
+                                }
+                                <nb-option value="*">Todos</nb-option>
+                            </nb-select>
+                        </div>
+                        <div class="form-group">
+                            <label class="label col-form-label">Dependencia emisora</label>
+                            <nb-select fullWidth placeholder="Seleccionar dependencia" formControlName="issuerId">
+                                @for (item of issuers; track $index) {
+                                    <nb-option [value]="item.id">{{item.description}}</nb-option>
+                                }
+                                <nb-option value="*">Todas</nb-option>
+                            </nb-select>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label class="label col-form-label">Fecha de emisión (desde)</label>
+                                    <input nbInput fullWidth [nbDatepicker]="datepickerStart" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDateStart" (keydown)="$event.preventDefault()">
+                                    <nb-datepicker #datepickerStart format="dd/MM/yyyy"></nb-datepicker>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label class="label col-form-label">Fecha de emisión (hasta)</label>
+                                    <input nbInput fullWidth [nbDatepicker]="datepickerEnd" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDateEnd" (keydown)="$event.preventDefault()">
+                                    <nb-datepicker #datepickerEnd format="dd/MM/yyyy"></nb-datepicker>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-sm-6">
-                            <div class="form-group">
-                                <label class="label col-form-label">Fecha de emisión (hasta)</label>
-                                <input nbInput fullWidth [nbDatepicker]="datepickerEnd" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDateEnd" (keydown)="$event.preventDefault()">
-                                <nb-datepicker #datepickerEnd format="dd/MM/yyyy"></nb-datepicker>
-                            </div>
+                        <div class="d-flex flex-row-reverse">
+                            @if (!loadingResults) {
+                                <button status="primary" nbButton type="submit">Buscar</button>
+                            }
+                            @if (loadingResults) {
+                                <nb-card class="ghost-card" [nbSpinner]="true" nbSpinnerSize="small" nbSpinnerStatus="primary">
+                                    <nb-card-body></nb-card-body>
+                                </nb-card>
+                            }
                         </div>
-                    </div>
-                    <div class="d-flex flex-row-reverse">
-                        <button *ngIf="!loadingResults"status="primary" nbButton type="submit">Buscar</button>
-                        <nb-card *ngIf="loadingResults" class="ghost-card" [nbSpinner]="true" nbSpinnerSize="small" nbSpinnerStatus="primary">
-                            <nb-card-body></nb-card-body>
-                        </nb-card>
-                    </div>
-                </form>
-            </nb-card-body>
-    </nb-card>
-    <nb-card *ngIf="documents">
-        <nb-card-header>
-          Resultados de la búsqueda
-        </nb-card-header>
-        <nb-list>
-            <nb-list-item *ngIf="documents.length==0">
-                No existen documentos con los parámetros de búsqueda ingresados
-            </nb-list-item>
-            <nb-list-item *ngFor="let document of documents">
-                <div class="d-flex justify-content-between w-100">
-                    <div class="">
-                        <a [routerLink]="['/documentos','editar']" [queryParams]="{id: document.id}">
-                            <b>{{document.name}}</b>
-                        </a> <br>
-                        Número: {{document.number}}<br> 
-                        Tipo: {{document.documentType}}<br> 
-                        Emisor: {{document.issuer}}<br>
-                        Fecha de emisión: {{document.issueDate}}<br>
-                        Última modificación: {{document.updatedAt}}<br>
-                        <ng-container *ngIf="document.sharedBy">
-                            Compartido por: {{document.sharedBy}}<br>
-                        </ng-container>
-                    </div>
-                    <div>
-                        <button class="ghost-btn" nbButton ghost nbTooltip="Eliminar documento" (click)="removeDocument(document.id)">
-                            <nb-icon icon="close-outline" status="primary"></nb-icon>
-                        </button>
-                    </div>
-                </div>
-            </nb-list-item>
-        </nb-list>
-    </nb-card>
-</form>
+                    </form>
+                </nb-card-body>
+        </nb-card>
+        @if (documents) {
+            <nb-card>
+                <nb-card-header>
+                  Resultados de la búsqueda
+                </nb-card-header>
+                <nb-list>
+                    @if (documents.length==0) {
+                        <nb-list-item>
+                            No existen documentos con los parámetros de búsqueda ingresados
+                        </nb-list-item>
+                    }
+                    @for (document of documents; track $index) {
+                        <nb-list-item>
+                            <div class="d-flex justify-content-between w-100">
+                                <div class="">
+                                    <a [routerLink]="['/documentos','editar']" [queryParams]="{id: document.id}">
+                                        <b>{{document.name}}</b>
+                                    </a> <br>
+                                    Número: {{document.number}}<br>
+                                    Tipo: {{document.documentType}}<br>
+                                    Emisor: {{document.issuer}}<br>
+                                    Fecha de emisión: {{document.issueDate}}<br>
+                                    Última modificación: {{document.updatedAt}}<br>
+                                    @if (document.sharedBy) {
+                                        Compartido por: {{document.sharedBy}}<br>
+                                    }
+                                </div>
+                                <div>
+                                    <button class="ghost-btn" nbButton ghost nbTooltip="Eliminar documento" (click)="removeDocument(document.id)">
+                                        <nb-icon icon="close-outline" status="primary"></nb-icon>
+                                    </button>
+                                </div>
+                            </div>
+                        </nb-list-item>
+                    }
+                </nb-list>
+            </nb-card>
+        }
+    </form>
+}

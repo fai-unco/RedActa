@@ -1,55 +1,75 @@
 <nb-card>
-    <nb-card-header>
-        Configuraciones de {{issuer?.description}}
-    </nb-card-header>
-    <nb-card-body>
-        <ng-container *ngIf="!loading">
-            <form *ngIf="!success" [formGroup]="settingsForm">
-                <div class="form-group">
-                    <label class="label col-form-label">Inicio de sección </label>
-                    <nb-select fullWidth formControlName="suggestedOperativeSectionBeginningId" placeholder="Seleccionar inicio de sección" 
-                        [(selected)]="settingsForm.value.suggestedOperativeSectionBeginningId">
-                    <nb-option *ngFor="let item of operativeSectionBeginnings" [value]="item.id">{{item.content}}</nb-option>
-                    </nb-select>
-                </div>
-                <div class="form-group">
-                    <label class="label col-form-label">Membrete</label>
-                    <nb-select fullWidth formControlName="suggestedHeadingId" placeholder="Seleccionar membrete"
-                        [(selected)]="settingsForm.value.suggestedHeadingId">
-                    <nb-option *ngFor="let item of headings" [value]="item.id">{{item.description}}</nb-option>
-                    </nb-select>
-                </div>
-                <div class="form-group">
-                    <label class="label col-form-label">Sello de copia fiel</label>
-                    <nb-select fullWidth formControlName="suggestedTrueCopyStampId" placeholder="Seleccionar sello de copia fiel"
-                        [(selected)]="settingsForm.value.suggestedTrueCopyStampId">
-                    <nb-option *ngFor="let item of stamps" [value]="item.id">{{item.description}}</nb-option>
-                    </nb-select>
-                </div>
-                <div class="form-group">
-                    <label class="label col-form-label">Último artículo sugerido en sección operativa</label>
-                    <app-text-editor formControlName="suggestedOperativeSectionLastArticle" placeholder="Ingresar último artículo sugerido en sección operativa"></app-text-editor>
-                </div>
-                <div class="form-group">
-                    <label class="label col-form-label">Frase inicial sugerida</label>
-                    <input nbInput fullWidth formControlName="suggestedStartingPhrase" placeholder="Ingresar frase inicial sugerida">
-                </div>
-                <div class="form-group">
-                    <label class="label col-form-label">Frase de cierre sugerida</label>
-                    <input nbInput fullWidth formControlName="suggestedPartingPhrase" placeholder="Ingresar frase de cierre sugerida">
-                </div> 
-            </form>
-            <div *ngIf="success" class="text-success text-center">
-                ¡Configuración guardada exitosamente!
-            </div>
-        </ng-container>
-        <div class="d-flex justify-content-center" *ngIf="loading">
-            <nb-spinner status="primary"></nb-spinner>
+  <nb-card-header>
+    Configuraciones de {{issuer?.description}}
+  </nb-card-header>
+  <nb-card-body>
+    @if (!loading) {
+      @if (!success) {
+        <form [formGroup]="settingsForm">
+          <div class="form-group">
+            <label class="label col-form-label">Inicio de sección </label>
+            <nb-select fullWidth formControlName="suggestedOperativeSectionBeginningId" placeholder="Seleccionar inicio de sección"
+              [(selected)]="settingsForm.value.suggestedOperativeSectionBeginningId">
+              @for (item of operativeSectionBeginnings; track item) {
+                <nb-option [value]="item.id">{{item.content}}</nb-option>
+              }
+            </nb-select>
+          </div>
+          <div class="form-group">
+            <label class="label col-form-label">Membrete</label>
+            <nb-select fullWidth formControlName="suggestedHeadingId" placeholder="Seleccionar membrete"
+              [(selected)]="settingsForm.value.suggestedHeadingId">
+              @for (item of headings; track item) {
+                <nb-option [value]="item.id">{{item.description}}</nb-option>
+              }
+            </nb-select>
+          </div>
+          <div class="form-group">
+            <label class="label col-form-label">Sello de copia fiel</label>
+            <nb-select fullWidth formControlName="suggestedTrueCopyStampId" placeholder="Seleccionar sello de copia fiel"
+              [(selected)]="settingsForm.value.suggestedTrueCopyStampId">
+              @for (item of stamps; track item) {
+                <nb-option [value]="item.id">{{item.description}}</nb-option>
+              }
+            </nb-select>
+          </div>
+          <div class="form-group">
+            <label class="label col-form-label">Último artículo sugerido en sección operativa</label>
+            <app-text-editor formControlName="suggestedOperativeSectionLastArticle" placeholder="Ingresar último artículo sugerido en sección operativa"></app-text-editor>
+          </div>
+          <div class="form-group">
+            <label class="label col-form-label">Frase inicial sugerida</label>
+            <input nbInput fullWidth formControlName="suggestedStartingPhrase" placeholder="Ingresar frase inicial sugerida">
+          </div>
+          <div class="form-group">
+            <label class="label col-form-label">Frase de cierre sugerida</label>
+            <input nbInput fullWidth formControlName="suggestedPartingPhrase" placeholder="Ingresar frase de cierre sugerida">
+          </div>
+        </form>
+      }
+      @if (success) {
+        <div class="text-success text-center">
+          ¡Configuración guardada exitosamente!
         </div>
-    </nb-card-body>
-    <nb-card-footer *ngIf="!loading" class="d-flex justify-content-end" style="gap: 0.5rem;">
-        <button nbButton status="primary" *ngIf="success" (click)="close()">Cerrar</button>
-        <button nbButton status="success" *ngIf="!success" (click)="saveSettings()">Guardar</button>
-        <button nbButton status="basic" *ngIf="!success" (click)="close()">Cancelar</button>
+      }
+    }
+    @if (loading) {
+      <div class="d-flex justify-content-center">
+        <nb-spinner status="primary"></nb-spinner>
+      </div>
+    }
+  </nb-card-body>
+  @if (!loading) {
+    <nb-card-footer class="d-flex justify-content-end" style="gap: 0.5rem;">
+      @if (success) {
+        <button nbButton status="primary" (click)="close()">Cerrar</button>
+      }
+      @if (!success) {
+        <button nbButton status="success" (click)="saveSettings()">Guardar</button>
+      }
+      @if (!success) {
+        <button nbButton status="basic" (click)="close()">Cancelar</button>
+      }
     </nb-card-footer>
+  }
 </nb-card>

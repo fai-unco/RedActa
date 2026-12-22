@@ -1,210 +1,234 @@
 <div class="h-100">
-    <nb-card class="h-100" *ngIf="state == 'loading'" [nbSpinner]="true" nbSpinnerStatus="primary">
-        <nb-card-body></nb-card-body>
+  @if (state == 'loading') {
+    <nb-card class="h-100" [nbSpinner]="true" nbSpinnerStatus="primary">
+      <nb-card-body></nb-card-body>
     </nb-card>
-    <div *ngIf="form || state == 'showForm'" [hidden]="state != 'showForm'">
-                <form [formGroup]="form">
-                    <div class="flex-container">
-                        <div class="d-flex justify-content-end pb-2">
-                            <div *ngIf="documentType.id" class="d-flex align-items-center text-align-center">
-                                <ng-container *ngIf="!submitting">
-                                    <div *ngIf="actionResult" class="mr-2 action-result fade-out">
-                                        {{actionResult}}   
-                                    </div>
-                                    <div class="mr-2" nbTooltip="Crear copia a partir del documento actual">
-                                        <button class="ghost-btn" nbButton ghost (click)="cloneDocument()">
-                                            <nb-icon icon="copy-outline" status="primary"></nb-icon>
-                                        </button>
-                                    </div>
-                                    <div class="mr-2" nbTooltip="Guardar cambios">
-                                        <button class="ghost-btn" nbButton ghost (click)="submit()">
-                                            <nb-icon icon="save-outline" status="primary"></nb-icon>
-                                        </button>
-                                    </div>
-                                    <div nbTooltip="Exportar como PDF"> 
-                                        <button *ngIf='documentType.id==1' [disabled]="!documentId" class="ghost-btn" nbButton ghost [nbContextMenu]="exportOptions" nbContextMenuTag="document-content-export-menu">
-                                            <nb-icon icon="download-outline" status="primary"></nb-icon>
-                                        </button>
-                                        <button *ngIf='[2, 3, 4, 5, 6].includes(documentType.id)' [disabled]="!documentId" class="ghost-btn" nbButton ghost (click)="export()">
-                                            <nb-icon icon="download-outline" status="primary"></nb-icon>
-                                        </button>
-                                    </div>
-                                </ng-container>
-                                <nb-card *ngIf="submitting" class="ghost-card" [nbSpinner]="true" nbSpinnerSize="small" nbSpinnerStatus="primary">
-                                    <nb-card-body></nb-card-body>
-                                </nb-card>
-                            </div>
-                        </div>
-                        <div class="scrollable" #scrollable>
-                            <nb-card>
-                                <nb-card-header>Datos primarios</nb-card-header>
-                                    <nb-card-body>
-                                        <div class="form-group">
-                                            <label class="label col-form-label">Nombre del documento</label>
-                                            <input nbInput fullWidth formControlName="name" placeholder="Ingresar nombre">
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="label col-form-label">Tipo de documento</label>
-                                            <p><strong>{{documentType.description}}</strong></p>
-                                        </div>
-                                        <div class="form-group">
-                                            <label class="label col-form-label">Dependencia emisora</label>
-                                            <div class="d-flex">
-                                                <p class="mb-0 mr-4"><strong>{{issuerName}}</strong></p>
-                                                <button nbButton class="p" size="tiny" status="primary" (click)="changeIssuer()">Cambiar</button>
-                                            </div>
-                                        
-
-                                            <!--input fullWidth [ngModel]="issuerName" [ngModelOptions]="{standalone: true}" (ngModelChange)="onIssuerNameChange($event)" nbInput placeholder="Ingresar emisor"  [nbAutocomplete]="autoControl" />
-                                            <nb-autocomplete #autoControl>
-                                                <nb-option *ngFor="let issuer of filteredIssuers | async" [value]="issuer.description" (click)="setIssuer(issuer)"> 
-                                                    {{ issuer.description }} 
-                                                </nb-option>
-                                            </nb-autocomplete-->
-                                        </div>
-                                    </nb-card-body>
-                            </nb-card>
-                            <ng-container *ngIf="documentType.id">
-                                <nb-card>
-                                    <nb-card-header>Encabezado</nb-card-header>
-                                        <nb-card-body>
-                                            <div class="form-group">
-                                                <label class="label col-form-label">Membrete</label>
-                                                <nb-select fullWidth placeholder="Seleccionar membrete" [formControl]="headingIdFc">
-                                                    <nb-option *ngFor="let item of headings" [value]="item.id">{{item.description}}</nb-option>
-                                                </nb-select>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-sm-6">
-                                                    <div class="form-group">
-                                                        <label class="label col-form-label">Número</label>
-                                                        <input type="number" nbInput fullWidth formControlName="number" placeholder="Ingresar número">
-                                                    </div>
-                                                </div>
-                                                <div class="col-sm-6">
-                                                    <div class="form-group">
-                                                        <label class="label col-form-label">Fecha de emisión</label>
-                                                        <input nbInput fullWidth [nbDatepicker]="datepicker" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDate" (keydown)="$event.preventDefault()">
-                                                        <nb-datepicker #datepicker format="dd/MM/yyyy"></nb-datepicker>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="form-group" *ngIf="[4, 5, 6].includes(documentType.id)">
-                                                <label class="label col-form-label">Asunto</label>
-                                                <input  nbInput fullWidth placeholder="Ingresar asunto" formControlName="subject">           
-                                            </div>
-                                            <div class="form-group" *ngIf="[5, 6].includes(documentType.id)"> 
-                                                <label class="label col-form-label">Destinatario</label>
-                                                <textarea nbInput fullWidth placeholder="Ingresar destinatario" formControlName="destinatary"></textarea>  
-                                            </div>      
-                                    </nb-card-body>
-                                </nb-card>          
-                                <ng-container [formGroup]="body">
-                                    <ng-container *ngIf="[1, 2, 3].includes(documentType.id)">
-                                        <nb-card>
-                                            <nb-card-header>
-                                                Visto
-                                            </nb-card-header>
-                                            <nb-card-body>
-                                                <app-text-editor formControlName="visto" [placeholder]="hints['Visto']"></app-text-editor>
-                                            </nb-card-body>
-                                        </nb-card>
-                                        <nb-card>
-                                            <nb-card-header>
-                                                Considerando
-                                            </nb-card-header>
-                                            <nb-card-body formArrayName="considerando">
-                                                <app-text-editor formControlName="0" [placeholder]="hints['Considerando']"></app-text-editor>
-                                            </nb-card-body>
-                                        </nb-card>                        
-                                        <ng-container>
-                                            <nb-card>
-                                                <nb-card-header>
-                                                    Sección operativa
-                                                </nb-card-header>
-                                                <nb-card-body>
-                                                    <div class="form-group">
-                                                        <label class="label col-form-label">Inicio de sección operativa</label>
-                                                        <nb-select fullWidth placeholder="Seleccionar inicio" [formControl]="operativeSectionBeginningIdFc">
-                                                            <nb-option *ngFor="let item of operativeSectionBeginnings" [value]="item.id">{{item.content}}</nb-option>
-                                                        </nb-select>
-                                                    </div>
-                                                    <ng-container formArrayName="articulos">
-                                                        <ng-container *ngFor="let item of getBodyFormArray('articulos').controls; let i=index">
-                                                            <div class="d-flex justify-content-between pb-2">
-                                                                <label class="label col-form-label">Artículo {{i + 1}}</label>
-                                                                <div nbTooltip="Acciones">
-                                                                    <button class="ghost-btn" nbButton ghost [nbContextMenu]="articleActions" [nbContextMenuTag]="'article-menu-' + i">
-                                                                        <nb-icon icon="more-vertical-outline" status="primary"></nb-icon>
-                                                                    </button>
-                                                                </div>
-                                                            </div>
-                                                            <app-text-editor class="full-width pr-2" [formControlName]="i" [placeholder]="hints['articulos']"></app-text-editor>
-                                                        </ng-container>
-                                                        <div class="d-flex justify-content-end">
-                                                            <button class="mr-2" nbButton ghost (click)="addArticulo('', getBodyFormArray('articulos').controls.length)" nbTooltip="Agregar artículo a continuación">
-                                                                <nb-icon icon="plus-outline" status="primary"></nb-icon>
-                                                            </button>
-                                                        </div>
-                                                    </ng-container>                                                       
-                                                </nb-card-body>
-                                            </nb-card>
-                                        </ng-container>
-                                    </ng-container>
-                                    <ng-container *ngIf="documentType.id == 6" >
-                                        <nb-card>
-                                            <nb-card-header>Frase inicial</nb-card-header>
-                                            <nb-card-body>
-                                                <input  nbInput fullWidth placeholder="Ingresar frase inicial" formControlName="startingPhrase">
-                                            </nb-card-body>
-                                        </nb-card>
-                                    </ng-container> 
-                                    <ng-container *ngIf="[4, 5, 6].includes(documentType.id)" >
-                                        <nb-card>
-                                            <nb-card-header>Cuerpo</nb-card-header>
-                                            <nb-card-body>
-                                                <app-text-editor formControlName="cuerpo"></app-text-editor>
-                                            </nb-card-body>
-                                        </nb-card>
-                                    </ng-container> 
-                                    <ng-container *ngIf="[5, 6].includes(documentType.id)" >
-                                        <nb-card>
-                                            <nb-card-header>Frase final</nb-card-header>
-                                            <nb-card-body>
-                                                <input  nbInput fullWidth placeholder="Ingresar frase final" formControlName="partingPhrase">
-                                            </nb-card-body>
-                                        </nb-card>
-                                    </ng-container> 
-                                    <nb-card>
-                                        <nb-card-header>
-                                            Anexos
-                                        </nb-card-header>
-                                        <nb-card-body>
-                                            <div class="form-group">
-                                                <nb-checkbox [checked]="hasAnexoUnico" (checkedChange)="hasAnexoUnicoOnChange($event)">Tiene anexo único?</nb-checkbox>
-                                            </div>
-                                            <app-anexo *ngFor="let item of anexosData; let i=index" [index]="i" [form]="item.form" [file]="item.fileData" [isAnexoUnico]="hasAnexoUnico" (onDelete)="removeAnexo(removeItemDialog, i, 'anexo')" (onInsert)="addAnexo('', $event)"></app-anexo>
-                                            <div class="d-flex justify-content-end" #anexosBottom>
-                                                <button *ngIf="(!hasAnexoUnico && anexosData.length < 10) || (hasAnexoUnico && anexosData.length < 1)" nbButton ghost class="ghost-btn" nbTooltip="Agregar anexo a continuación" (click)="addAnexo()">
-                                                    <nb-icon icon="plus-outline" status="primary"></nb-icon>
-                                                </button>
-                                            </div>
-                                        </nb-card-body>
-                                    </nb-card>
-                                </ng-container>
-                            </ng-container>
-                        </div>
+  }
+  @if (form || state == 'showForm') {
+    <div [hidden]="state != 'showForm'">
+      <form [formGroup]="form">
+        <div class="flex-container">
+          <div class="d-flex justify-content-end pb-2">
+            @if (documentType.id) {
+              <div class="d-flex align-items-center text-align-center">
+                @if (!submitting) {
+                  @if (actionResult) {
+                    <div class="mr-2 action-result fade-out">
+                      {{actionResult}}
                     </div>
-                </form>            
+                  }
+                  <div class="mr-2" nbTooltip="Crear copia a partir del documento actual">
+                    <button class="ghost-btn" nbButton ghost (click)="cloneDocument()">
+                      <nb-icon icon="copy-outline" status="primary"></nb-icon>
+                    </button>
+                  </div>
+                  <div class="mr-2" nbTooltip="Guardar cambios">
+                    <button class="ghost-btn" nbButton ghost (click)="submit()">
+                      <nb-icon icon="save-outline" status="primary"></nb-icon>
+                    </button>
+                  </div>
+                  <div nbTooltip="Exportar como PDF">
+                    @if (documentType.id==1) {
+                      <button [disabled]="!documentId" class="ghost-btn" nbButton ghost [nbContextMenu]="exportOptions" nbContextMenuTag="document-content-export-menu">
+                        <nb-icon icon="download-outline" status="primary"></nb-icon>
+                      </button>
+                    }
+                    @if ([2, 3, 4, 5, 6].includes(documentType.id)) {
+                      <button [disabled]="!documentId" class="ghost-btn" nbButton ghost (click)="export()">
+                        <nb-icon icon="download-outline" status="primary"></nb-icon>
+                      </button>
+                    }
+                  </div>
+                }
+                @if (submitting) {
+                  <nb-card class="ghost-card" [nbSpinner]="true" nbSpinnerSize="small" nbSpinnerStatus="primary">
+                    <nb-card-body></nb-card-body>
+                  </nb-card>
+                }
+              </div>
+            }
+          </div>
+          <div class="scrollable" #scrollable>
+            <nb-card>
+              <nb-card-header>Datos primarios</nb-card-header>
+              <nb-card-body>
+                <div class="form-group">
+                  <label class="label col-form-label">Nombre del documento</label>
+                  <input nbInput fullWidth formControlName="name" placeholder="Ingresar nombre">
+                </div>
+                <div class="form-group">
+                  <label class="label col-form-label">Tipo de documento</label>
+                  <p><strong>{{documentType.description}}</strong></p>
+                </div>
+                <div class="form-group">
+                  <label class="label col-form-label">Dependencia emisora</label>
+                  <div class="d-flex">
+                    <p class="mb-0 mr-4"><strong>{{issuerName}}</strong></p>
+                    <button nbButton class="p" size="tiny" status="primary" (click)="changeIssuer()">Cambiar</button>
+                  </div>
+                  <!--input fullWidth [ngModel]="issuerName" [ngModelOptions]="{standalone: true}" (ngModelChange)="onIssuerNameChange($event)" nbInput placeholder="Ingresar emisor"  [nbAutocomplete]="autoControl" />
+                  <nb-autocomplete #autoControl>
+                    <nb-option *ngFor="let issuer of filteredIssuers | async" [value]="issuer.description" (click)="setIssuer(issuer)">
+                      {{ issuer.description }}
+                    </nb-option>
+                  </nb-autocomplete-->
+                </div>
+              </nb-card-body>
+            </nb-card>
+            @if (documentType.id) {
+              <nb-card>
+                <nb-card-header>Encabezado</nb-card-header>
+                <nb-card-body>
+                  <div class="form-group">
+                    <label class="label col-form-label">Membrete</label>
+                    <nb-select fullWidth placeholder="Seleccionar membrete" [formControl]="headingIdFc">
+                      @for (item of headings; track item) {
+                        <nb-option [value]="item.id">{{item.description}}</nb-option>
+                      }
+                    </nb-select>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label class="label col-form-label">Número</label>
+                        <input type="number" nbInput fullWidth formControlName="number" placeholder="Ingresar número">
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="form-group">
+                        <label class="label col-form-label">Fecha de emisión</label>
+                        <input nbInput fullWidth [nbDatepicker]="datepicker" placeholder="Ingresar fecha en formato dd/mm/aa" formControlName="issueDate" (keydown)="$event.preventDefault()">
+                        <nb-datepicker #datepicker format="dd/MM/yyyy"></nb-datepicker>
+                      </div>
+                    </div>
+                  </div>
+                  @if ([4, 5, 6].includes(documentType.id)) {
+                    <div class="form-group">
+                      <label class="label col-form-label">Asunto</label>
+                      <input  nbInput fullWidth placeholder="Ingresar asunto" formControlName="subject">
+                    </div>
+                  }
+                  @if ([5, 6].includes(documentType.id)) {
+                    <div class="form-group">
+                      <label class="label col-form-label">Destinatario</label>
+                      <textarea nbInput fullWidth placeholder="Ingresar destinatario" formControlName="destinatary"></textarea>
+                    </div>
+                  }
+                </nb-card-body>
+              </nb-card>
+              <ng-container [formGroup]="body">
+                @if ([1, 2, 3].includes(documentType.id)) {
+                  <nb-card>
+                    <nb-card-header>
+                      Visto
+                    </nb-card-header>
+                    <nb-card-body>
+                      <app-text-editor formControlName="visto" [placeholder]="hints['Visto']"></app-text-editor>
+                    </nb-card-body>
+                  </nb-card>
+                  <nb-card>
+                    <nb-card-header>
+                      Considerando
+                    </nb-card-header>
+                    <nb-card-body formArrayName="considerando">
+                      <app-text-editor formControlName="0" [placeholder]="hints['Considerando']"></app-text-editor>
+                    </nb-card-body>
+                  </nb-card>
+                  <ng-container>
+                    <nb-card>
+                      <nb-card-header>
+                        Sección operativa
+                      </nb-card-header>
+                      <nb-card-body>
+                        <div class="form-group">
+                          <label class="label col-form-label">Inicio de sección operativa</label>
+                          <nb-select fullWidth placeholder="Seleccionar inicio" [formControl]="operativeSectionBeginningIdFc">
+                            @for (item of operativeSectionBeginnings; track item) {
+                              <nb-option [value]="item.id">{{item.content}}</nb-option>
+                            }
+                          </nb-select>
+                        </div>
+                        <ng-container formArrayName="articulos">
+                          @for (item of getBodyFormArray('articulos').controls; track item; let i = $index) {
+                            <div class="d-flex justify-content-between pb-2">
+                              <label class="label col-form-label">Artículo {{i + 1}}</label>
+                              <div nbTooltip="Acciones">
+                                <button class="ghost-btn" nbButton ghost [nbContextMenu]="articleActions" [nbContextMenuTag]="'article-menu-' + i">
+                                  <nb-icon icon="more-vertical-outline" status="primary"></nb-icon>
+                                </button>
+                              </div>
+                            </div>
+                            <app-text-editor class="full-width pr-2" [formControlName]="i" [placeholder]="hints['articulos']"></app-text-editor>
+                          }
+                          <div class="d-flex justify-content-end">
+                            <button class="mr-2" nbButton ghost (click)="addArticulo('', getBodyFormArray('articulos').controls.length)" nbTooltip="Agregar artículo a continuación">
+                              <nb-icon icon="plus-outline" status="primary"></nb-icon>
+                            </button>
+                          </div>
+                        </ng-container>
+                      </nb-card-body>
+                    </nb-card>
+                  </ng-container>
+                }
+                @if (documentType.id == 6) {
+                  <nb-card>
+                    <nb-card-header>Frase inicial</nb-card-header>
+                    <nb-card-body>
+                      <input  nbInput fullWidth placeholder="Ingresar frase inicial" formControlName="startingPhrase">
+                    </nb-card-body>
+                  </nb-card>
+                }
+                @if ([4, 5, 6].includes(documentType.id)) {
+                  <nb-card>
+                    <nb-card-header>Cuerpo</nb-card-header>
+                    <nb-card-body>
+                      <app-text-editor formControlName="cuerpo"></app-text-editor>
+                    </nb-card-body>
+                  </nb-card>
+                }
+                @if ([5, 6].includes(documentType.id)) {
+                  <nb-card>
+                    <nb-card-header>Frase final</nb-card-header>
+                    <nb-card-body>
+                      <input  nbInput fullWidth placeholder="Ingresar frase final" formControlName="partingPhrase">
+                    </nb-card-body>
+                  </nb-card>
+                }
+                <nb-card>
+                  <nb-card-header>
+                    Anexos
+                  </nb-card-header>
+                  <nb-card-body>
+                    <div class="form-group">
+                      <nb-checkbox [checked]="hasAnexoUnico" (checkedChange)="hasAnexoUnicoOnChange($event)">Tiene anexo único?</nb-checkbox>
+                    </div>
+                    @for (item of anexosData; track item; let i = $index) {
+                      <app-anexo [index]="i" [form]="item.form" [file]="item.fileData" [isAnexoUnico]="hasAnexoUnico" (onDelete)="removeAnexo(removeItemDialog, i, 'anexo')" (onInsert)="addAnexo('', $event)"></app-anexo>
+                    }
+                    <div class="d-flex justify-content-end" #anexosBottom>
+                      @if ((!hasAnexoUnico && anexosData.length < 10) || (hasAnexoUnico && anexosData.length < 1)) {
+                        <button nbButton ghost class="ghost-btn" nbTooltip="Agregar anexo a continuación" (click)="addAnexo()">
+                          <nb-icon icon="plus-outline" status="primary"></nb-icon>
+                        </button>
+                      }
+                    </div>
+                  </nb-card-body>
+                </nb-card>
+              </ng-container>
+            }
+          </div>
+        </div>
+      </form>
     </div>
+  }
 </div>
 
 <ng-template #removeItemDialog let-data let-ref="dialogRef">
-    <nb-card>
-        <nb-card-header>Eliminar {{data.item}} {{data.index+1}}?</nb-card-header>
-        <nb-card-footer>
-            <button nbButton status="danger" (click)="ref.close(true)" class="mr-4">Eliminar</button>
-            <button nbButton (click)="ref.close(false)">Cancelar</button>
-        </nb-card-footer>
-    </nb-card>
+  <nb-card>
+    <nb-card-header>Eliminar {{data.item}} {{data.index+1}}?</nb-card-header>
+    <nb-card-footer>
+      <button nbButton status="danger" (click)="ref.close(true)" class="mr-4">Eliminar</button>
+      <button nbButton (click)="ref.close(false)">Cancelar</button>
+    </nb-card-footer>
+  </nb-card>
 </ng-template>

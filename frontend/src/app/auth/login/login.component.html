@@ -1,5 +1,5 @@
 <nb-layout>
-  <nb-layout-column class="d-flex align-items-center justify-content-center"> 
+  <nb-layout-column class="d-flex align-items-center justify-content-center">
     <nb-card>
       <nb-card-body>
         <h1 class="text-center">Iniciar sesión</h1>
@@ -14,13 +14,17 @@
             <a class="forgot-password-link" routerLink="/forgot-password">Olvidé mi contraseña</a>
           </div>
           <button fullWidth [nbSpinner]="loading" nbSpinnerStatus="primary" status="primary" nbButton type="submit" [disabled]="!loginForm.valid || loading">
-            <ng-container *ngIf="!loading">Iniciar sesión</ng-container> 
+            @if (!loading) {
+              Iniciar sesión
+            }
           </button>
         </form>
-        <div class="pt-4 text-danger" *ngIf="error">
-          <nb-icon icon="close-circle-outline"></nb-icon>
+        @if (error) {
+          <div class="pt-4 text-danger">
+            <nb-icon icon="close-circle-outline"></nb-icon>
             {{error}}
-        </div>
+          </div>
+        }
       </nb-card-body>
     </nb-card>
   </nb-layout-column>

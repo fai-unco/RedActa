@@ -1,5 +1,6 @@
 <!--div class="editor mb-3" #container></div-->
-<editor *ngIf="render"
+@if (render) {
+  <editor
    [init]="{
       license_key: 'gpl',
       language: 'es',
@@ -22,7 +23,8 @@
          file_picker_types: 'image',
          file_picker_callback: callback
       }" [(ngModel)]="content" modelEvents="change input nodechange undo redo" (onChange)="onTextChange($event)">
-</editor>
+  </editor>
+}
 
 
 

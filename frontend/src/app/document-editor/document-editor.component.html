@@ -1,13 +1,17 @@
 <nb-tabset>
-    <nb-tab tabTitle="Contenido">
-        <app-document-content></app-document-content>
+  <nb-tab tabTitle="Contenido">
+    <app-document-content></app-document-content>
+  </nb-tab>
+  @if (documentId) {
+    <nb-tab tabTitle="Sellos" class="stamps-tab">
+      <ng-template nbTabContent>
+        <app-document-stamps></app-document-stamps>
+      </ng-template>
     </nb-tab>
-    <nb-tab tabTitle="Sellos" *ngIf="documentId" class="stamps-tab">
-        <ng-template nbTabContent>
-            <app-document-stamps></app-document-stamps>
-        </ng-template>
+  }
+  @if (documentId) {
+    <nb-tab tabTitle="Acceso compartido" class="signatures-tab">
+      <app-document-shared-access></app-document-shared-access>
     </nb-tab>
-    <nb-tab tabTitle="Acceso compartido" *ngIf="documentId" class="signatures-tab">
-        <app-document-shared-access></app-document-shared-access>
-    </nb-tab>
-</nb-tabset>  
+  }
+</nb-tabset>
