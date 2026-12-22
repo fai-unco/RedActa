@@ -5,33 +5,27 @@ import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NbThemeModule, NbMenuModule, NbSidebarModule, NbDatepickerModule, NbDialogModule, NbCardModule, NbButton, NbButtonComponent, NbButtonModule } from '@nebular/theme';
 import { NbEvaIconsModule } from '@nebular/eva-icons';
-import { HttpClientModule, HTTP_INTERCEPTORS} from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { PanelModule } from './panel/panel.module';
 import { AuthInterceptor } from './auth/auth-core/auth.interceptor';
 
 
-@NgModule({
-  declarations: [
-    AppComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    HttpClientModule,
-    NbThemeModule.forRoot({ name: localStorage.getItem('uiTheme') || 'default' }),
-    NbEvaIconsModule,
-    PanelModule,
-    NbMenuModule.forRoot(),
-    NbSidebarModule.forRoot(), //if this is your app.module
-    NbDatepickerModule.forRoot(),
-    NbDialogModule.forRoot(),
-    NbCardModule,
-    NbButtonModule
-  ],
-  providers: [
-    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true } 
-  ],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        AppRoutingModule,
+        BrowserAnimationsModule,
+        NbThemeModule.forRoot({ name: localStorage.getItem('uiTheme') || 'default' }),
+        NbEvaIconsModule,
+        PanelModule,
+        NbMenuModule.forRoot(),
+        NbSidebarModule.forRoot(), //if this is your app.module
+        NbDatepickerModule.forRoot(),
+        NbDialogModule.forRoot(),
+        NbCardModule,
+        NbButtonModule], providers: [
+        { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+        provideHttpClient(withInterceptorsFromDi())
+    ] })
 export class AppModule { }
