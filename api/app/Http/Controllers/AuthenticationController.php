@@ -119,7 +119,7 @@ class AuthenticationController extends Controller
             'token' => $token, 
             'created_at' => now()
         ]);
-        $frontendBase = env('APP_URL', config('app.app_url', ''));
+        $frontendBase = config('app.url');
         $link = $frontendBase . '/reset-password?token=' . $token;
         Mail::to($email)->send(new PasswordResetMail($user, $link, $passwordReset->created_at->addMinutes(60)->format('d/m/Y H:i')));
         return response()->json(['status' => '200', 'message' => 'OK']);

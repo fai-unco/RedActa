@@ -56,7 +56,7 @@ class ShareDocumentMailService extends Mailable
             ->replyTo($this->sender->email, $senderFullName)
             ->subject('Invitación a documento: '.$this->documentName)
             ->with([
-                'url' => env('APP_URL').'/documentos/editar?id='.$this->documentId,
+                'url' => config('app.url').'/documentos/editar?id='.$this->documentId,
                 'sender' => $senderFullName,
                 'documentName' => $this->documentName
             ]);
