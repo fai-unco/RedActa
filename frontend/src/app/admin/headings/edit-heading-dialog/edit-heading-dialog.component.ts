@@ -1,19 +1,20 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NbDialogRef } from '@nebular/theme';
 import { finalize, Observable, of } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-edit-heading-dialog',
-  templateUrl: './edit-heading-dialog.component.html',
-  styleUrls: ['./edit-heading-dialog.component.scss']
+    selector: 'app-edit-heading-dialog',
+    templateUrl: './edit-heading-dialog.component.html',
+    styleUrls: ['./edit-heading-dialog.component.scss'],
+    standalone: false
 })
 export class EditHeadingDialogComponent implements OnInit {
 
   loading!: boolean;
-  headingForm!: FormGroup;
+  headingForm!: UntypedFormGroup;
   @Input() heading!: any;
   success: boolean = false;
   successMsg: string = '';
@@ -25,7 +26,7 @@ export class EditHeadingDialogComponent implements OnInit {
 
 
   constructor(protected api: ApiConnectionService,
-              protected fb: FormBuilder,
+              protected fb: UntypedFormBuilder,
               protected errorHandler: ErrorHandlerService,
               protected dialogRef: NbDialogRef<EditHeadingDialogComponent>) { }
 

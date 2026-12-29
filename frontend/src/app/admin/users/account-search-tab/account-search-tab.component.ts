@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { NbDialogService } from '@nebular/theme';
 import { EditUserDialogComponent } from 'src/app/shared/edit-user-dialog/edit-user-dialog.component';
 import { finalize } from 'rxjs';
@@ -9,21 +9,22 @@ import { UsersChangesNotifierService } from '../users-changes-notifier.service';
 import { ConfirmDialogComponent } from 'src/app/shared/confirm-dialog/confirm-dialog.component';
 
 @Component({
-  selector: 'app-account-search-tab',
-  templateUrl: './account-search-tab.component.html',
-  styleUrls: ['./account-search-tab.component.scss']
+    selector: 'app-account-search-tab',
+    templateUrl: './account-search-tab.component.html',
+    styleUrls: ['./account-search-tab.component.scss'],
+    standalone: false
 })
 export class AccountSearchTabComponent implements OnInit {
   roles: any[] = [];
   resultsCardTitle: string = 'Todas las cuentas';
-  searchForm!: FormGroup;
+  searchForm!: UntypedFormGroup;
   users: any[] = [];
   loading: boolean = true;
 
   constructor(
     private api: ApiConnectionService,
     private errorHandler: ErrorHandlerService,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private dialogService: NbDialogService,
     private usersChangesNotifierService: UsersChangesNotifierService
   ) {}

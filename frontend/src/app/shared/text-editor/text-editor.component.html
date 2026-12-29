@@ -1,5 +1,6 @@
 <!--div class="editor mb-3" #container></div-->
-<editor *ngIf="render"
+@if (render) {
+  <editor
    [init]="{
       license_key: 'gpl',
       language: 'es',
@@ -10,7 +11,6 @@
       content_css: contentCss,
       contextmenu: false,
       browser_spellcheck: true,
-      table_grid: false,
       plugins:
          'advlist autolink lists link image anchor \
          searchreplace insertdatetime media table',
@@ -22,7 +22,8 @@
          file_picker_types: 'image',
          file_picker_callback: callback
       }" [(ngModel)]="content" modelEvents="change input nodechange undo redo" (onChange)="onTextChange($event)">
-</editor>
+  </editor>
+}
 
 
 

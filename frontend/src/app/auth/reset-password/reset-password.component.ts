@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../auth-core/auth.service';
 import { finalize } from 'rxjs/operators';
 
 @Component({
-  selector: 'app-reset-password',
-  templateUrl: './reset-password.component.html'
+    selector: 'app-reset-password',
+    templateUrl: './reset-password.component.html',
+    standalone: false
 })
 export class ResetPasswordComponent implements OnInit {
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   token: string | null = null;
   loading = false;
   success = false;
@@ -18,7 +19,7 @@ export class ResetPasswordComponent implements OnInit {
   showPasswordConfirmation = false;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private route: ActivatedRoute,
     private auth: AuthService,
     private router: Router
@@ -36,7 +37,7 @@ export class ResetPasswordComponent implements OnInit {
     }
   }
 
-  passwordsMatch(group: FormGroup) {
+  passwordsMatch(group: UntypedFormGroup) {
     const p = group.get('password')?.value;
     const pc = group.get('passwordConfirmation')?.value;
     return p === pc ? null : { passwordMismatch: true };

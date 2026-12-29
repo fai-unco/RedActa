@@ -1,5 +1,5 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NbDialogRef, NbDialogService } from '@nebular/theme';
 import { finalize } from 'rxjs';
@@ -7,20 +7,21 @@ import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-stamps-manager',
-  templateUrl: './stamps-manager.component.html',
-  styleUrls: ['./stamps-manager.component.scss']
+    selector: 'app-stamps-manager',
+    templateUrl: './stamps-manager.component.html',
+    styleUrls: ['./stamps-manager.component.scss'],
+    standalone: false
 })
 export class StampsManagerComponent implements OnInit {
 
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   uploading: boolean = false;
   dialogState: string = 'rendering'; 
   viewState: string = 'loading';
   stamps: any = [];
 
   constructor(private apiConnectionService: ApiConnectionService, 
-              private fb: FormBuilder,
+              private fb: UntypedFormBuilder,
               private dialogService: NbDialogService, 
               private router: Router,
               private errorHandler: ErrorHandlerService) { }

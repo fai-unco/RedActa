@@ -8,9 +8,10 @@ import { ConfirmDialogComponent } from 'src/app/shared/confirm-dialog/confirm-di
 
 
 @Component({
-  selector: 'app-signup-invitations-tab',
-  templateUrl: './signup-invitations-tab.component.html',
-  styleUrls: ['./signup-invitations-tab.component.scss']
+    selector: 'app-signup-invitations-tab',
+    templateUrl: './signup-invitations-tab.component.html',
+    styleUrls: ['./signup-invitations-tab.component.scss'],
+    standalone: false
 })
 
 

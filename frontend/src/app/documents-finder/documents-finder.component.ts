@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiConnectionService } from '../api-connection.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { finalize, forkJoin} from 'rxjs';
 import { DatePipe } from '@angular/common'
 import { ErrorHandlerService } from '../shared/error-handler/error-handler.service';
@@ -10,15 +10,16 @@ import { AuthService } from '../auth/auth-core/auth.service';
 
 
 @Component({
-  selector: 'app-documents-finder',
-  templateUrl: './documents-finder.component.html',
-  styleUrls: ['./documents-finder.component.scss']
+    selector: 'app-documents-finder',
+    templateUrl: './documents-finder.component.html',
+    styleUrls: ['./documents-finder.component.scss'],
+    standalone: false
 })
 export class DocumentsFinderComponent implements OnInit {
 
   documents: any = null; 
   loadingResults = false;
-  searchForm!: FormGroup;
+  searchForm!: UntypedFormGroup;
   documentTypes!: any;
   issuers!: any;
   loadingForm!: boolean;
@@ -26,7 +27,7 @@ export class DocumentsFinderComponent implements OnInit {
   currentUserId!: number;
   
   constructor(private connectionService: ApiConnectionService, 
-              private fb: FormBuilder, 
+              private fb: UntypedFormBuilder, 
               private datePipe: DatePipe,
               private errorHandler: ErrorHandlerService,
               private dialogService: NbDialogService,

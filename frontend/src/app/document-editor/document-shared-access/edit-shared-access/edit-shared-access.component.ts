@@ -1,21 +1,22 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { NbDialogRef } from '@nebular/theme';
 import { Observable, finalize, of } from 'rxjs';
 import { ApiConnectionService } from 'src/app/api-connection.service';
 import { ErrorHandlerService } from 'src/app/shared/error-handler/error-handler.service';
 
 @Component({
-  selector: 'app-edit-shared-access',
-  templateUrl: './edit-shared-access.component.html',
-  styleUrls: ['./edit-shared-access.component.scss']
+    selector: 'app-edit-shared-access',
+    templateUrl: './edit-shared-access.component.html',
+    styleUrls: ['./edit-shared-access.component.scss'],
+    standalone: false
 })
 export class EditSharedAccessComponent implements OnInit {
 
   @Input() users: any;
   @Input() groups: any;
   @Input()documentId: any;
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   loading = false;
   filteredItems!: Observable<any[]>;
   accessType: string = 'user';
@@ -25,7 +26,7 @@ export class EditSharedAccessComponent implements OnInit {
   
   constructor(private connectionService: ApiConnectionService,
     protected dialogRef: NbDialogRef<EditSharedAccessComponent>,
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private errorHandler: ErrorHandlerService) { }
  
   ngOnInit(): void {
@@ -70,7 +71,7 @@ export class EditSharedAccessComponent implements OnInit {
       .subscribe({
         next: _ => {
           this.success = true;
-          setTimeout(_ => this.close(), 2000);
+          setTimeout(() => this.close(), 2000);
         },
         error: e =>  this.errorHandler.handle(e)
       })
